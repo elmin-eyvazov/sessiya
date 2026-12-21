@@ -16,7 +16,7 @@
 <meta property="og:description" content="Sessiyaya hazırlıq: testlər, kartlar, süni intellektlə test yaratma, dostlarla duel və faydalı alətlər. Pulsuz.">
 <meta property="og:image" content="%%BASE%%og.png"><meta property="og:url" content="%%BASE%%"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--soft:#f6f7f9;--chip:#eceef1;--bg:#ffffff;--card:#ffffff;--ink:#16181d;--mute:#6b7280;--line:#e3e6eb;--acc:#2f5bea;--acc2:#e9eefe;--ok:#16a34a;--okbg:#e9f8ef;--bad:#dc2626;--badbg:#fdecec}
 *{box-sizing:border-box}
@@ -165,6 +165,8 @@ input,textarea,select{font-size:16px}
 .pager{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}
 footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-height:1.6}
 @media (max-width:560px){h1{font-size:23px}.q{font-size:17px}.two{grid-template-columns:1fr}nav a{padding:7px 7px;font-size:13px}}
+/*STUDIOCSS*/
+/*IMPORTCSS*/
 </style>
 </head>
 <body>
@@ -178,9 +180,8 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
 <!-- HOME -->
 <section id="v-home">
 
-  <div class="card">
-    <h1 style="margin:0 0 6px" data-i="hub_title"></h1>
-    <p class="muted" style="margin:0" data-i="hub_sub"></p>
+  <div class="card deck">
+    <div class="hero" id="welcome"></div><button class="btn sec hide" id="resume"></button>
     <div id="instBox" class="hide" style="margin-top:12px"><a class="btn hide" id="apkBtn" href="app/sessiya.apk" download="Sessiya.apk" style="width:100%;display:block;text-align:center;text-decoration:none" data-i="apk_btn"></a><button class="btn hide" id="iosBtn" style="width:100%" data-i="ios_btn"></button><div class="note hide" id="instHelp" style="margin-top:8px;background:var(--acc2);border-radius:10px;padding:10px 12px;color:var(--ink)"></div></div>
     <div class="hub">
       <a class="main" data-h="catalog"><span class="hi">📝</span><b data-i="hub_tests"></b><span class="note" data-i="hub_tests_d"></span></a>
@@ -201,9 +202,12 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
   <div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 style="margin:0" data-i="find_title"></h2><button class="btn ghost small" data-go="catalog" data-i="find_more"></button></div>
     <p class="note" style="margin:0 0 10px" data-i="find_sub"></p>
-    <input type="text" class="search" id="hmSearch" autocomplete="off">
+    <input type="text" class="search" id="hmSearch" autocomplete="off"><div id="filters" class="row"></div>
+    <div id="subjectFilters"><select id="facultyFilter"></select><select id="kindFilter"></select></div>
+    <div class="row" id="searchStats"><span role="status" class="note"></span><button class="btn ghost small"></button></div>
     <div class="grid" id="hmFound" style="margin-top:12px"></div>
   </div>
+  <section class="card hide" id="recentRuns"></section>
 </section>
 
 <!-- CATALOG -->
@@ -220,19 +224,19 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
   <div class="card" id="hmUpload">
     <h2 style="margin:0 0 6px" data-i="hero_title"></h2>
     <p class="muted" style="margin:0 0 16px" data-i="hero_sub"></p>
-    <div class="row" style="gap:16px;margin-bottom:12px;align-items:flex-end">
+    <div class="row hide" style="gap:16px;margin-bottom:12px;align-items:flex-end">
       <div><div class="note" style="margin-bottom:6px" data-i="f_type"></div><div class="seg" id="hmType"><button data-v="mc" data-i="type_mc"></button><button data-v="open" data-i="type_open"></button></div></div>
       <div id="hmFmtBox" class="hide"><div class="note" style="margin-bottom:6px" data-i="f_format"></div><div class="seg" id="hmFmt"><button data-v="written" data-i="fmt_written"></button><button data-v="test" data-i="fmt_test"></button></div></div>
     </div>
-    <div class="note" id="hmHint" style="margin-bottom:12px"></div>
+    <div class="note hide" id="hmHint" style="margin-bottom:12px"></div>
     <div class="drop" id="drop">
       <div style="font-size:30px">📄</div>
       <div style="font-weight:600;margin:6px 0 2px" data-i="drop_title"></div>
       <div class="note" data-i="drop_note"></div>
       <input type="file" id="file" accept=".pdf,.docx,.txt,image/*" multiple class="hide">
     </div>
-    <div class="note" style="margin-top:10px" data-i="ai_upload_note"></div>
-    <div class="row" style="margin-top:12px"><button class="btn ghost" id="pasteToggle" data-i="paste_toggle"></button><button class="btn ghost" id="manualNew" data-i="manual_new"></button></div>
+    <div class="note" style="margin-top:10px" id="fileIntro"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sec" id="tryImport"></button><button class="btn ghost" id="pasteToggle" data-i="paste_toggle"></button><button class="btn ghost" id="manualNew" data-i="manual_new"></button></div>
     <div id="pasteBox" class="hide" style="margin-top:6px">
       <textarea id="pasteText"></textarea>
       <div class="row" style="margin-top:10px"><button class="btn" id="pasteGo" data-i="paste_go"></button></div>
@@ -306,6 +310,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
 </section>
 
 <!-- PREVIEW / PUBLISH -->
+<section id="v-import" class="hide"></section>
 <section id="v-preview" class="hide">
   <div class="card">
     <h2 data-i="pv_title"></h2>
@@ -447,8 +452,10 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
     </div>
     <div class="bar"><i id="qzBar"></i></div>
     <div class="q" id="qzQ"></div>
-    <div id="qzOpts"></div>
-    <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn" id="qzNext" disabled></button></div>
+    <div id="qzOpts"></div><div id="feedback" role="status"></div><button id="leavePractice" class="btn ghost hide"></button>
+    <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sec hide" id="examPrev"></button><button class="btn" id="qzNext" disabled></button></div>
+    <details id="examMap" class="hide"><summary></summary><div></div></details>
+    <dialog id="examCheck" aria-labelledby="examTitle"><h2 id="examTitle"></h2><p></p><div class="row"><button class="btn sec" id="examReturn" autofocus></button><button class="btn" id="examSubmit"></button></div></dialog>
     <div class="note" style="margin-top:10px" data-i="kbd_hint"></div>
   </div>
 </section>
@@ -527,7 +534,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
   <div class="card" style="text-align:center">
     <div class="note" data-i="result"></div>
     <div class="big" id="rsScore"></div>
-    <div class="muted" id="rsDetail"></div>
+    <div class="muted" id="rsDetail"></div><div id="breakdown"></div>
     <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="rsAgain" data-i="again"></button><button class="btn sec" id="rsShare" data-i="share"></button><button class="btn sec" id="rsMist" data-i="repeat_mistakes"></button><button class="btn sec" id="rsBack" data-i="back_bank"></button></div>
   </div>
   <div class="card" id="rsListCard"><h2 data-i="wrong_answers"></h2><div id="rsList"></div></div>
@@ -537,8 +544,8 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
   <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:18px"><div class="logo">Sessiya<b>+</b></div>
     <div class="lang" id="gateLang"><button data-l="az">AZ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div>
   <div class="card" style="margin:0">
-    <h1 style="margin:0 0 8px;font-size:26px" data-i="gate_title"></h1>
-    <p class="muted" style="margin:0 0 6px" data-i="gate_sub"></p>
+    <div class="hero"><div id="gateArt"></div><h1 data-i="gate_title"></h1>
+    <p class="intro" data-i="gate_sub"></p></div>
     <div class="gate-feat"><span>📝 <b data-i="hub_tests"></b></span><span>⚔️ <b data-i="arena_title"></b></span><span>🏆 <b data-i="rating_title"></b></span><span>🧮 <b data-i="hub_tools"></b></span></div>
     <div id="gateBox"></div><div id="acRecaptcha2"></div>
   </div>
@@ -581,7 +588,7 @@ function uniName(id){const u=UNIS.find(x=>x[0]===id);return u?u[1]:id}
 // ---------- i18n ----------
 let LANG=store.get('sp_lang',null)||((navigator.language||'').startsWith('ru')?'ru':'az');
 function t(k,...a){let s=(I18N[LANG]&&I18N[LANG][k])??I18N.az[k]??k; a.forEach((v,i)=>s=s.replace('{'+i+'}',v)); return s}
-function applyI18n(){
+function applyI18n(){document.documentElement.lang=LANG;
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i); if(/<[a-z]/.test(v)) el.innerHTML=v; else el.textContent=v});
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
@@ -595,9 +602,9 @@ function applyI18n(){
   $('pvUni').innerHTML=`<option value="">${t('choose')}</option>`+UNIS.map(u=>`<option value="${u[0]}">${esc(u[1])}</option>`).join('')+`<option value="other">${t('other')}</option>`;
 }
 document.querySelectorAll('#pfLang button').forEach(b=>b.onclick=()=>document.querySelector('#lang button[data-l="'+b.dataset.l+'"]').click());
-document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;store.set('sp_lang',LANG);applyI18n();if(Gate.open)Gate.draw();
-  if(!$('v-quiz').classList.contains('hide')){ $('qzPos').textContent=`${Q.i+1} / ${Q.ids.length} · `+(Q.mode==='exam'?t('exam_l'):t('practice_l')); $('qzNext').textContent=Q.i===Q.ids.length-1?t('finish'):t('next'); }
-  else if(!$('v-result').classList.contains('hide')||!$('v-preview').classList.contains('hide')){ if(!$('v-preview').classList.contains('hide')) renderPreview(); }
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;store.set('sp_lang',LANG);applyI18n();if(Gate.open)Gate.draw();if(!$('v-import').classList.contains('hide')){drawImport();return}
+  if(!$('v-quiz').classList.contains('hide')){ $('leavePractice').textContent=label(9);showFeedback(); $('qzPos').textContent=`${Q.i+1} / ${Q.ids.length} · `+(Q.mode==='exam'?t('exam_l'):t('practice_l')); $('qzNext').textContent=Q.i===Q.ids.length-1?t('finish'):t('next'); examControls(); }
+  else if(!$('v-result').classList.contains('hide')||!$('v-preview').classList.contains('hide')){ if(!$('v-preview').classList.contains('hide')) renderPreview();else resultText(); }
   else if(!$('v-cards').classList.contains('hide')){ if(C&&!C.done) renderCard(); }
   else if(!$('v-ticket').classList.contains('hide')){}
   else if(!$('v-bank').classList.contains('hide')&&curBank){ fillBankHeader(curBank,!!curBank.shared); if(curBank.qs) $('bkTotal').textContent=curBank.qs.length; }
@@ -637,12 +644,23 @@ const Cat={db:null,staticMetas:[],userMetas:[],metas:[],ready:false,unsub:null,l
     store.set('sp_publim',{day:dayKey(),n:n+1});
     return id;
   },
-  // раз в день тихо скачиваем все встроенные банки, чтобы service worker положил их в кэш — тесты работают без интернета
-  async prefetch(){ try{ if(!navigator.onLine||!('serviceWorker' in navigator)||store.get('sp_pref','')===dayKey()) return;
-    for(const m of this.staticMetas){ try{ await fetch('data/banks/'+m.id+'.json') }catch(e){} await new Promise(r=>setTimeout(r,150)) }
-    store.set('sp_pref',dayKey()) }catch(e){} },
+  async prefetch(){
+    if(navigator.connection?.saveData||!navigator.onLine||!navigator.serviceWorker?.controller||store.get('sp_pack','')===dayKey())return;
+    try{await this.loadPack();store.set('sp_pack',dayKey())}catch{}
+  },
+  async loadPack(){
+    if(!this.packTask)this.packTask=fetch('data/practice.json').then(r=>{
+      if(!r.ok)throw Error('practice');
+      return r.json()
+    }).then(data=>{this.pack=data;return data}).catch(err=>{this.packTask=null;throw err});
+    return this.packTask
+  },
   async loadQs(meta){
-    if(meta.src!=='user'){ const r=await fetch('data/banks/'+meta.id+'.json'); return r.ok?((await r.json()).qs||[]):[] }
+    if(meta.src!=='user'){
+      if(this.pack?.[meta.id])return this.pack[meta.id];
+      try{ const r=await fetch('data/banks/'+meta.id+'.json'); if(r.ok)return (await r.json()).qs||[] }catch{}
+      return (await this.loadPack())[meta.id]||[]
+    }
     if(!this.db) throw 0;
     const out=[]; for(let k=0;k<Math.min(20,meta.parts||0);k++){const s=await this.db.doc(`bankdata/${meta.id}/parts/p${k}`).get(); if(s.exists&&Array.isArray(s.data().qs)) out.push(...s.data().qs)}
     // чужие данные: оставляем только корректные вопросы, чтобы битый документ не ломал тест
@@ -653,9 +671,11 @@ const Cat={db:null,staticMetas:[],userMetas:[],metas:[],ready:false,unsub:null,l
 };
 
 // ---------- router (#home, #catalog, #u-<uni>, #f-<uni>--<fac>, #s-<uni>--<fac>--<subj>, #b-<id>) ----------
-const VIEWS=['home','catalog','tools','about','profile','rating','arena','duel','preview','bank','quiz','result','cards','ticket','game'];
-function show(v){ if(v!=='duel'&&typeof DU!=='undefined'&&DU.unsub){ DU.unsub(); DU.unsub=null; DU.code=null }for(const s of VIEWS) $('v-'+s).classList.toggle('hide',s!==v);
-  const nv={preview:'catalog',bank:'catalog',quiz:'catalog',result:'catalog',cards:'catalog',ticket:'catalog',game:'catalog',about:'profile',rating:'home',duel:'arena'}[v]||v;
+const VIEWS=['import','home','catalog','tools','about','profile','rating','arena','duel','preview','bank','quiz','result','cards','ticket','game'];
+function show(v){
+  if(v!=='quiz'&&Q&&!Q.closed){clearInterval(tick);Q.closed=true}
+   if(v!=='duel'&&typeof DU!=='undefined'&&DU.unsub){ DU.unsub(); DU.unsub=null; DU.code=null }for(const s of VIEWS) $('v-'+s).classList.toggle('hide',s!==v);
+  const nv={import:'catalog',preview:'catalog',bank:'catalog',quiz:'catalog',result:'catalog',cards:'catalog',ticket:'catalog',game:'catalog',about:'profile',rating:'home',duel:'arena'}[v]||v;
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.go===nv));
   window.scrollTo(0,0)}
 function go(h){ if(location.hash==='#'+h) route(); else location.hash=h }
@@ -685,7 +705,7 @@ function route(){
 // ---------- home ----------
 function bankCard(b,shared){const st=mem.stats[b.id]||{};const n=b.qs?b.qs.length:b.count;
   return `<div class="bank" data-id="${esc(b.id)}" data-shared="${shared?1:''}"><div style="font-weight:700;margin-bottom:6px">${esc(b.name)}</div>${shared?`<div class="note" style="margin-bottom:6px">${esc(b.uniLabel||uniName(b.uni))}</div>`:''}<div class="row"><span class="pill ${b.tag?'acc':''}">${t('n_q',n)}</span>${b.type==='written'?`<span class="pill">${b.format==='test'?t('test_noopts_tag'):t('written_tag')}</span>`:''}${st.best!=null?`<span class="pill">${t('best_pct',st.best)}</span>`:''}</div></div>`}
-function bindBankCards(root){root.querySelectorAll('.bank').forEach(el=>el.onclick=()=>el.dataset.shared?go('b-'+el.dataset.id):openBank(el.dataset.id))}
+function bindBankCards(root){root.querySelectorAll('.bank').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}};el.onclick=()=>el.dataset.shared?go('b-'+el.dataset.id):openBank(el.dataset.id)})}
 function uniCounts(){const c={};for(const m of Cat.metas){c[m.uni]=(c[m.uni]||0)+1}return c}
 function renderMyBanks(){
   $('myBanks').innerHTML=mem.banks.map(b=>bankCard(b)).join(''); $('noBanks').classList.toggle('hide',mem.banks.length>0); bindBankCards($('myBanks'));
@@ -696,7 +716,7 @@ function setTsTab(tab){ $('tsCat').classList.toggle('hide',tab!=='cat'); $('tsMy
 function renderTests(tab){ show('catalog'); setTsTab(tab);
   if(tab==='my'){ renderMyBanks(); document.title=t('ts_my')+' | Sessiya+' } else { document.title=t('ts_up')+' | Sessiya+' } }
 function renderHome(){
-  renderFind(); renderToday(); show('home'); document.title=t('doc_title');
+  studio(); renderRuns(); renderFind(); renderToday(); show('home'); document.title=t('doc_title');
 }
 function renderHomeUnis(){ if(!$('homeUnis')) return;
   const c=uniCounts(); const ids=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,6);
@@ -706,14 +726,57 @@ function renderHomeUnis(){ if(!$('homeUnis')) return;
 // ---------- home: search across ready quizzes ----------
 const SYN=[['istor','tarix'],['history','tarix'],['matem','riyaz'],['math','riyaz'],['vyssh','riyaz'],['filos','felsef'],['philos','felsef'],['ekonom','iqtisad'],['econom','iqtisad'],['makro','makro'],['macro','makro'],['baz','sql'],['database','sql'],['program','proqram'],['c++','c'],['inform','informat'],['angl','ingilis'],['english','ingilis'],['physic','fizika'],['buh','muhasibat'],['account','muhasibat'],['vero','ehtimal'],['probab','ehtimal'],['statist','ehtimal'],['seti','sebeke'],['network','sebeke'],['setev','sebeke']];
 const nrm=s=>String(s||'').replace(/\+/g,' plus ').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).map(w=>slug(w)).join(' ');
+let bankLang='';
 function renderFind(){
+  $('filters').innerHTML=['','az','ru','en'].map(l=>'<button aria-pressed="'+(l===bankLang)+'" data-code="'+l+'">'+(l?l.toUpperCase():({az:'Hamısı',ru:'Все',en:'All'})[LANG])+'</button>').join('');
+  $('filters').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{bankLang=btn.dataset.code;renderFind();$('filters').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+
   const words=nrm($('hmSearch').value.trim()).split(' ').filter(w=>w&&w!=='x');
   const all=Cat.metas.map(m=>({m,sh:true})).concat(READY_SETS.map(b=>({m:b,sh:false})));
   const hay=x=>nrm([x.m.name,x.m.subj,x.m.fac,x.m.uniLabel,x.m.lang==='ru'?'russkiy rus':''].join(' '));
   const ok=x=>{const h=hay(x); return words.every(w=>h.includes(w)||SYN.some(([a,b])=>(w.startsWith(a)||(w.length>=3&&a.startsWith(w)))&&h.includes(b)))};
-  const res=(words.length?all.filter(ok):all.filter(x=>x.sh)).slice(0,words.length?12:6);
-  $('hmFound').innerHTML=res.length?res.map(x=>bankCard(x.m,x.sh)).join(''):`<div class="empty" style="grid-column:1/-1">${Cat.ready?t('find_none'):t('loading')}</div>`;
-  bindBankCards($('hmFound'));
+  const [hint,faculty,format,tests,cards,reset,found,more]={
+    ru:['Предмет, код или ссылка на тест','Все направления','Все форматы','Тесты','Карточки','Сбросить','Найдено','Показать ещё'],
+    az:['Fənn, kod və ya test linki','Bütün istiqamətlər','Bütün formatlar','Testlər','Kartlar','Sıfırla','Tapıldı','Daha çox göstər'],
+    en:['Subject, code or test link','All subjects','All formats','Tests','Flashcards','Reset','Found','Show more']
+  }[LANG];
+  $('hmSearch').placeholder=hint;
+  $('hmSearch').setAttribute('aria-label',hint);
+  function options(id,title,items){
+    const el=$(id),old=el.value;
+    el.setAttribute('aria-label',title);
+    el.replaceChildren(new Option(title,''),...items.map(([v,name])=>new Option(name,v)));
+    if(items.some(([v])=>v===old))el.value=old;
+    el.onchange=renderFind;
+    return el.value
+  }
+  const fac=options('facultyFilter',faculty,[...new Set(Cat.metas.map(m=>m.fac).filter(Boolean))].sort().map(f=>[f,f]));
+  const kind=options('kindFilter',format,[['mc',tests],['written',cards]]);
+  const input=$('hmSearch').value.trim();
+  const id=input.match(/#b-([\w-]+)/)?.[1]||input.match(/\/t\/([\w-]+)\.html/)?.[1]||input.replace(/^b-/,'');
+  const direct=all.find(x=>x.sh&&x.m.id===id);
+  const matches=direct?[direct]:all.filter(x=>(!fac||x.m.fac===fac)&&(!kind||(x.m.type||'mc')===kind)&&(!bankLang||(x.m.lang||'az')===bankLang)&&(words.length?ok(x):x.sh));
+  const stats=$('searchStats');
+  stats.firstElementChild.textContent=found+' · '+matches.length;
+  stats.lastElementChild.textContent=reset;
+  stats.lastElementChild.disabled=!(input||bankLang||fac||kind);
+  stats.lastElementChild.onclick=()=>{
+    for(const id of ['hmSearch','facultyFilter','kindFilter'])$(id).value='';
+    bankLang='';renderFind();$('hmSearch').focus()
+  };
+  matches.sort((a,b)=>Number(b.m.lang===LANG)-Number(a.m.lang===LANG));
+  function display(limit){
+    const res=matches.slice(0,limit);
+    $('hmFound').innerHTML=res.length?res.map(x=>bankCard(x.m,x.sh)).join(''):'<div class="empty" style="grid-column:1/-1">'+(Cat.ready?t('find_none'):t('loading'))+'</div>';
+    bindBankCards($('hmFound'));
+    if(matches.length>limit){
+      const btn=document.createElement('button');
+      btn.className='btn sec';btn.style.gridColumn='1/-1';btn.textContent=more+' · '+(matches.length-limit);
+      btn.onclick=()=>{display(limit+12);$('hmFound').children[limit]?.focus({preventScroll:true})};
+      $('hmFound').append(btn)
+    }
+  }
+  display(words.length||bankLang||fac||kind?12:6);
 }
 $('hmSearch').addEventListener('input',renderFind);
 $('hmSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('hmFound').querySelector('.bank'); if(f) f.click()}});
@@ -721,7 +784,7 @@ document.querySelectorAll('#pfTheme button').forEach(b=>b.onclick=()=>{ store.se
 function drawGoalSeg(){ document.querySelectorAll('#pfGoal button').forEach(b=>{ b.classList.toggle('on',+b.dataset.v===getGoal()); b.onclick=()=>{ store.set('sp_goal',+b.dataset.v); drawGoalSeg() } }) }
 function renderAbout(){ show('about'); $('abBody').innerHTML=t('about_html'); document.title=t('about_link')+' | Sessiya+' }
 function labelForUni(id){const m=Cat.metas.find(x=>x.uni===id);return (m&&m.uniLabel)||uniName(id)}
-Cat.on(()=>{const h=location.hash.replace(/^#/,'')||'home'; if(h==='home'){renderHomeUnis();renderFind()} else if(/^(catalog|[ufs]-)/.test(h)) route(); else if(/^b-/.test(h)&&!curBank) route();});
+Cat.on(()=>{const h=location.hash.replace(/^#/,'')||'home'; if(!$('v-quiz').classList.contains('hide')||!$('v-result').classList.contains('hide'))return; if(h==='home'){renderHomeUnis();renderFind();if(!$('v-home').classList.contains('hide'))studio()} else if(/^(catalog|[ufs]-)/.test(h)) route(); else if(/^b-/.test(h)&&!curBank) route();});
 
 // ---------- catalog ----------
 let catState={};
@@ -807,7 +870,8 @@ async function handleFiles(files){
   if(files.some(f=>f.size>30e6)){ $('status').textContent=t('file_big'); return }
   if(files.length>20){ $('status').textContent=t('files_many'); return }
   const imgs=files.filter(f=>/^image\//.test(f.type));
-  if(imgs.length&&imgs.length===files.length) return aiFromSource({images:imgs,fname:imgs.length>1?t('photos_n',imgs.length):imgs[0].name});
+  if(files.length>1&&imgs.length!==files.length){$('status').textContent=fw('singleFile');return}
+  if(imgs.length&&imgs.length===files.length) return askExtraction({images:imgs,fname:imgs.length>1?t('photos_n',imgs.length):imgs[0].name});
   return handleFile(files.find(f=>!/^image\//.test(f.type))||files[0]);
 }
 async function handleFile(f){
@@ -816,7 +880,7 @@ async function handleFile(f){
     const buf=await f.arrayBuffer(); let text='', pages=0, rich='';
     if(/\.pdf$/i.test(f.name)){ const r=await pdfText(buf); text=r.text; pages=r.pages }
     else if(/\.docx$/i.test(f.name)){ const r=await docxText(buf); text=r.text; rich=r.rich }
-    else if(/^image\//.test(f.type)) return aiFromSource({images:[f],fname:f.name});
+    else if(/^image\//.test(f.type)) return askExtraction({images:[f],fname:f.name});
     else text=new TextDecoder().decode(buf);
     handleText(text,f.name,{file:f,pages,rich});
   }catch(e){$('status').textContent=t('read_fail')}
@@ -827,13 +891,21 @@ function bankName(text,fname){
   return (fenn||String(fname||'').replace(/\.(pdf|docx|txt|jpe?g|png|webp|heic)$/i,'')).replace(/^\s*\d+[a-zA-Z]?\s*/,'').trim().slice(0,80);
 }
 function handleText(text,fname,src){
-  text=text||''; const mc=parseBank(text), list=parseQuestionList(text);
-  const rich=src&&src.rich&&/\*\*/.test(src.rich)?src.rich:'';
-  const source={text:rich||text,fname,file:src&&src.file,pages:src&&src.pages};
-  const optLines=(text.match(/^\s*[A-Ea-eА-Да-д][\)\.]\s*\S/gm)||[]).length;
-  // обычный разбор не нашёл отмеченных ответов, но в файле явно есть варианты/структура — отдаём ИИ
-  if(mc.length<1 && (list.length<3 || optLines>=6)){ return aiFromSource(source,true) }
-  openPending({mc,list,name:bankName(text,fname),fname,source});
+  text=text||'';
+  const rich=src?.rich&&src.rich.includes('**')?src.rich:'';
+  const source={text:rich||text,fname,file:src?.file,pages:src?.pages};
+  let items=readStudyFile(text);
+  if(rich){
+    const bold=readStudyFile(rich.replace(/^\*\*([A-HА-Ж][.)]\s*.*?)\*\*$/gimu,'✓ $1').replace(/([A-HА-Ж][.)]\s*)\*\*([^*\n]+)\*\*/giu,'$1✓ $2'));
+    if(bold.length===items.length)items.forEach((x,i)=>{
+      const b=bold[i];if(x.o&&x.a<0&&b.o&&b.a>=0&&!b.multi&&x.o.length===b.o.length&&x.o.every((v,j)=>v===b.o[j]))x.a=b.a
+    })
+  }
+  if(!items.length)items=parseBank(text);
+  if(!items.length){if(!text.trim()&&!src?.file){$('status').textContent=t('parse_fail');return}return askExtraction(source)}
+  const mc=items.filter(x=>x.o),list=items.filter(x=>!x.o);
+  openPending({mc,list,items,name:bankName(text,fname),fname,source});
+
 }
 // ИИ распознаёт структуру (автоматически, если обычный разбор не справился)
 async function aiFromSource(source,auto){
@@ -847,15 +919,18 @@ async function aiFromSource(source,auto){
     toast('🤖 '+t('ai_done_extract',r.mc.length+r.list.length));
   }catch(e){ st.innerHTML=(auto?t('parse_fail')+'<br>':'')+aiErrText(e) }
 }
-function openPending({mc,list,name,fname,source,ai,manual,editId,type}){
+function openPending({mc,list,items,name,fname,source,ai,manual,editId,type}){
   let ty=type||HOME.type; if(ty==='mc'&&mc.length<1) ty='open'; if(ty==='open'&&list.length<1&&mc.length) ty='mc';
   if(mc.length&&mc.length>=list.length*2) ty='mc';
-  pending={mc,list,type:ty,fmt:HOME.fmt,name,source:source||null,ai:!!ai,manual:!!manual,editId:editId||null,page:0,find:'',warn:false};
+  pending={mc,list,items,fname,type:ty,fmt:HOME.fmt,name,source:source||null,ai:!!ai,manual:!!manual,editId:editId||null,page:0,find:'',warn:false};
   $('status').textContent='';
   $('pvFile').textContent=fname||''; $('pvFile').classList.toggle('hide',!fname); $('pvName').value=name||''; $('pvSubj').value=name||'';
   $('pvLang').value=guessLang(ty==='mc'?mc:list); $('pvMsg').textContent=''; $('aiMsg').textContent=''; $('pvFind').value='';
   const facs=[...new Set(Cat.metas.map(m=>m.fac).filter(Boolean))]; $('facList').innerHTML=facs.map(f=>`<option value="${esc(f)}">`).join('');
   pvSyncPublic();
+  $('pvPublic').checked=false;
+  if(!manual&&!editId&&source){launchImport();return}
+  study=null;
   renderPreview(); show('preview');
 }
 $('manualNew').onclick=()=>openPending({mc:[{q:'',o:['','','',''],a:-1}],list:[],name:'',manual:true,type:'mc'});
@@ -866,6 +941,7 @@ function pvVisible(){ const all=pvItems().map((x,i)=>i), f=(pending.find||'').tr
   if(!f) return all; if(f==='?') return all.filter(i=>pending.type==='mc'?!(pending.mc[i].a>=0):!pending.list[i].ans);
   return all.filter(i=>{const x=pvItems()[i]; return (x.q+' '+(x.o||[]).join(' ')+' '+(x.ans||'')).toLowerCase().includes(f)}) }
 function renderPreview(){
+  $('pvCancel').textContent=study&&pending===study.p?fw('modes'):t('cancel');
   const P=pending; const isMc=P.type==='mc';
   document.querySelectorAll('#pvType button').forEach(b=>{b.classList.toggle('on',b.dataset.v===P.type); b.disabled=false});
   document.querySelectorAll('#pvFmt button').forEach(b=>b.classList.toggle('on',b.dataset.v===P.fmt));
@@ -946,7 +1022,7 @@ document.querySelectorAll('#pvType button').forEach(b=>b.onclick=()=>{ const v=b
   pending.type=v; pending.page=0; renderPreview() });
 document.querySelectorAll('#pvFmt button').forEach(b=>b.onclick=()=>{pending.fmt=b.dataset.v;renderPreview()});
 $('pvUni').onchange=()=>$('pvUniOther').classList.toggle('hide',$('pvUni').value!=='other');
-$('pvCancel').onclick=()=>{ const id=pending&&pending.editId; pending=null; id?openBank(id):go('upload') };
+$('pvCancel').onclick=()=>{if(study&&pending===study.p){study.items=[...pending.mc,...pending.list].filter(x=>x.q.trim());if(study.items.length){study.screen='setup';study.format=study.items.some(x=>x.o)?'auto':'type';show('import');drawImport();return}} const id=pending&&pending.editId; pending=null; id?openBank(id):go('upload') };
 function pvClean(){
   const isMc=pending.type==='mc';
   if(isMc){ const all=pending.mc.map(x=>{ const o=[],map={}; x.o.forEach((s,j)=>{ s=String(s).trim(); if(s){ map[j]=o.length; o.push(s) } }); return {q:String(x.q).trim(),o,a:x.a>=0&&map[x.a]!=null?map[x.a]:-1} }).filter(x=>x.q&&x.o.length>=2);
@@ -973,7 +1049,7 @@ $('pvSave').onclick=async()=>{
     catch(e){ $('pvSave').disabled=false; pending=null; openBank(b.id); $('bkMsg').textContent=e&&e.code==='quota_exceeded'?t('pub_quota'):t('pub_fail'); return }
     $('pvSave').disabled=false;
   }
-  pending=null; openBank(b.id);
+  pending=null;study=null; openBank(b.id);
 };
 
 // ---------- bank ----------
@@ -1007,7 +1083,9 @@ async function openShared(id){
     $('bkModes').classList.add('hide'); $('bkWModes').classList.add('hide'); $('bkSearchBox').classList.add('hide'); $('bkShare').classList.add('hide'); $('bkGames').classList.add('hide'); $('bkLoading').classList.remove('hide'); $('bkLoading').textContent=Cat.ready?t('not_found'):t('loading'); return }
   curBank={...m,shared:true,qs:null}; fillBankHeader(curBank,true); show('bank'); $('bkSearchBox').classList.add('hide');
   $('bkModes').classList.add('hide'); $('bkWModes').classList.add('hide'); $('bkLoading').classList.remove('hide'); $('bkLoading').textContent=t('loading'); $('bkGames').classList.add('hide');
-  try{ curBank.qs=await Cat.loadQs(m); }catch(e){ curBank.qs=[] }
+  const requested=curBank;
+  try{ requested.qs=await Cat.loadQs(m); }catch(e){ requested.qs=[] }
+  if(curBank!==requested||$('v-bank').classList.contains('hide'))return;
   if(!curBank.qs.length){$('bkLoading').textContent=t('load_fail');return}
   $('bkTotal').textContent=curBank.qs.length; $('bkLoading').classList.add('hide'); fillBankHeader(curBank,true); showModes();
 }
@@ -1050,75 +1128,111 @@ $('bkExam').onclick=()=>{const n=+$('exCount').value;let ids=shuffle(curBank.qs.
 
 // ---------- quiz ----------
 let Q=null,tick=null;
-function startQuiz(mode,ids,minPerQ=0){
+function startQuiz(mode,ids,minPerQ=0,saved=null){
   ids=ids.filter(i=>i<curBank.qs.length); if(!ids.length)return;
   Q={mode,ids,i:0,answers:[],start:Date.now(),minPerQ,limit:minPerQ?Math.round(ids.length*minPerQ*60):0};
+  $('examMap').open=false; Q.orders=[]; Q.persistent=mode==='practice'&&curBank.src==='static'&&!curBank.warm;
+  if(saved){Q.resumed=true;Q.i=saved.i;Q.answers=saved.answers;Q.start-=saved.elapsed}
+  $('leavePractice').classList.toggle('hide',!Q.persistent);
+  $('leavePractice').textContent=label(9);
   clearInterval(tick); if(Q.limit){tick=setInterval(updTimer,500)} updTimer();
-  show('quiz'); renderQ();
+  show('quiz'); renderQ(); if(saved?.picked!=null)pick(saved.picked);
 }
 function updTimer(){
-  if(!Q||!Q.limit){$('qzTimer').textContent='';return}
+  if(!Q||Q.closed||!Q.limit){$('qzTimer').textContent='';return}
   const left=Math.max(0,Q.limit-Math.floor((Date.now()-Q.start)/1000));
   $('qzTimer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
   $('qzTimer').style.color=left<60?'var(--bad)':'';
-  if(left===0)finish();
+  if(left===0&&!Q.closed){commitAnswer();finish()}
 }
-function renderQ(){ try{ window.speechSynthesis&&speechSynthesis.cancel() }catch(e){}
+function renderQ(){ window.scrollTo(0,0);try{ window.speechSynthesis&&speechSynthesis.cancel() }catch(e){}
   const x=curBank.qs[Q.ids[Q.i]];
-  Q.order=shuffle(x.o.map((_,j)=>j)); Q.picked=null;
+  $('feedback').textContent='';Q.order=Q.orders[Q.i]??=shuffle(x.o.map((_,j)=>j)); Q.picked=null;
   $('qzPos').textContent=`${Q.i+1} / ${Q.ids.length} · `+(Q.mode==='exam'?t('exam_l'):t('practice_l'));
   $('qzBar').style.width=(Q.i/Q.ids.length*100)+'%';
   $('qzQ').textContent=x.q;
   $('qzOpts').innerHTML=Q.order.map((j,k)=>`<button class="opt" data-j="${j}"><span class="k">${k+1}</span><span>${esc(x.o[j])}</span></button>`).join('');
   $('qzOpts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.j));
-  $('qzNext').disabled=true; $('qzNext').textContent=Q.i===Q.ids.length-1?t('finish'):t('next'); drawFavBtn(); updTtsBtn();
+  $('qzNext').disabled=true; $('qzNext').textContent=Q.i===Q.ids.length-1?t('finish'):t('next'); drawFavBtn(); updTtsBtn();checkpoint();
+  if(Q.mode==='exam'&&Q.answers[Q.i]!=null)pick(Q.answers[Q.i]);
+  else examControls();
 }
 function pick(j){
   const x=curBank.qs[Q.ids[Q.i]];
-  if(Q.mode==='practice'&&Q.picked!==null)return;
+  if(Q.closed||(Q.mode==='practice'&&Q.picked!==null))return;
   Q.picked=j;
+  if(Q.mode==='exam')Q.answers[Q.i]=j;
   $('qzOpts').querySelectorAll('.opt').forEach(b=>{const bj=+b.dataset.j;b.classList.remove('sel');
     if(Q.mode==='practice'){b.disabled=true;if(bj===x.a)b.classList.add('ok');else if(bj===j)b.classList.add('bad')}
     else if(bj===j)b.classList.add('sel')});
   $('qzNext').disabled=false;
+  $('qzBar').style.width=((Q.i+1)/Q.ids.length*100)+'%';
+  showFeedback();
+  checkpoint(); examControls();
 }
-function next(){ if(Q.picked===null)return; Q.answers[Q.i]=Q.picked; bump(1); const okA=Q.picked===curBank.qs[Q.ids[Q.i]].a; if(okA) award(10); srsRecord(Q.ids[Q.i],okA); if(Q.i<Q.ids.length-1){Q.i++;renderQ()}else finish(); }
+function commitAnswer(){if(Q.mode==="exam"||Q.closed||Q.picked===null||Q.answers.length>Q.i)return; Q.answers[Q.i]=Q.picked; bump(1); const okA=Q.picked===curBank.qs[Q.ids[Q.i]].a; if(okA) award(10); srsRecord(Q.ids[Q.i],okA)}
+function next(){
+ if(Q.closed)return;
+ if(Q.mode==='exam'){
+   if(Q.i===Q.ids.length-1)return checkExam();
+   Q.i++;renderQ();return
+ }
+ if(Q.picked===null)return;commitAnswer(); if(Q.i<Q.ids.length-1){Q.i++;renderQ()}else finish(); }
 $('qzNext').onclick=next;
-$('qzStop').onclick=()=>{if(Q.picked!==null){Q.answers[Q.i]=Q.picked;bump(1);const okA=Q.picked===curBank.qs[Q.ids[Q.i]].a;if(okA)award(10);srsRecord(Q.ids[Q.i],okA)}finish(true)};
+$('qzStop').onclick=()=>{if(Q.mode==='exam')return checkExam();commitAnswer();finish(true)};
 $('qzTts').onclick=speakQ; try{ speechSynthesis.onvoiceschanged=()=>updTtsBtn() }catch(e){}
 $('qzFav').onclick=()=>{ if(!Q||curBank.daily) return; toggleFav(curBank.id,Q.ids[Q.i]); drawFavBtn(); syncBkFav() };
 document.addEventListener('keydown',e=>{
-  if($('v-quiz').classList.contains('hide'))return;
-  if(e.key==='Enter'){next();return}
+  if($('v-quiz').classList.contains('hide')||$('examCheck').open)return;
+  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return; if(e.key==='Enter'){if(e.target.closest('button,summary')&&!e.target.disabled)return;e.preventDefault();next();return}
   const n=+e.key; if(n>=1&&n<=Q.order.length)pick(Q.order[n-1]);
 });
 function finish(early){
+  if(Q.closed)return;Q.closed=true;
+  $('examCheck').close();
+  if(Q.mode==='exam'){
+    // Only the final selection earns credit, even after multiple edits.
+    Q.answers.forEach((answer,k)=>{
+      const qi=Q.ids[k], correct=answer===curBank.qs[qi].a;
+      bump(1); if(correct)award(10); srsRecord(qi,correct)
+    });
+  }
+  if(Q.persistent)store.set(resumeKey(),null);
   clearInterval(tick);
-  if(early&&!Q.answers.length){ show(curBank&&curBank.id&&!curBank.daily&&!curBank.review?'bank':'home'); if(!curBank||curBank.daily||curBank.review) renderHome(); return }
-  const done=Q.answers.length; let ok=0; const wrongIdx=[];
-  Q.ids.forEach((qi,k)=>{ if(k>=done)return; const x=curBank.qs[qi]; if(Q.answers[k]===x.a)ok++; else wrongIdx.push(k)}); if(done){ statInc('q').then(()=>statInc('a',done)) }
+  if(early&&!Q.answers.length){
+    if(curBank.warm||curBank.daily||curBank.review||Q.resumed)return go('home');
+    show('bank');return
+  }
+  const done=Q.answers.filter(a=>a!=null).length; let ok=0; const wrongIdx=[];
+  Q.ids.forEach((qi,k)=>{ if(k>=done&&early)return; const x=curBank.qs[qi]; if(Q.answers[k]===x.a)ok++; else wrongIdx.push(k)}); if(done){ statInc('q').then(()=>statInc('a',done)) }
   const total=early?Math.max(done,1):Q.ids.length;
   const pct=Math.round(ok/total*100);
   const st=mem.stats[curBank.id]||{wrong:[]};
   const wrongSet=new Set(st.wrong||[]);
-  Q.ids.forEach((qi,k)=>{if(k>=done)return; if(Q.answers[k]===curBank.qs[qi].a)wrongSet.delete(qi);else wrongSet.add(qi)});
+  Q.ids.forEach((qi,k)=>{if(Q.answers[k]==null)return; if(Q.answers[k]===curBank.qs[qi].a)wrongSet.delete(qi);else wrongSet.add(qi)});
   st.wrong=[...wrongSet]; if(Q.mode==='exam'&&!early) st.best=Math.max(st.best||0,pct);
-  if(curBank.daily) dailyFinished(ok,total); else if(!curBank.review){ mem.stats[curBank.id]=st; saveStats(); }
+  if(curBank.daily){if(!Q.retryRun&&done===total&&done===Q.ids.length)dailyFinished(ok,total)} else if(!curBank.review){ mem.stats[curBank.id]=st; saveStats(); }
   const secs=Math.round((Date.now()-Q.start)/1000);
   $('rsScore').textContent=pct+'%';
-  $('rsDetail').textContent=t('rs_detail',ok,total,Math.floor(secs/60),secs%60)+(Q.mode==='exam'&&!early?' · '+t('rs_scale',Math.round(ok/total*50),Math.round(ok/total*50)>=17?t('rs_pass'):t('rs_fail')):'');
-  $('rsList').innerHTML=wrongIdx.map(k=>{const x=curBank.qs[Q.ids[k]];return `<div class="mistake"><b>${esc(x.q)}</b><div class="note"><span class="y">${t('your_ans')}: ${esc(x.o[Q.answers[k]]??'—')}</span><br><span class="c">${t('correct')}: ${esc(x.o[x.a])}</span></div></div>`}).join('');
-  $('rsListCard').classList.toggle('hide',!wrongIdx.length);
-  $('rsMist').disabled=!st.wrong.length;
+
+  Q.summary={ok,total,done,secs,early,wrongIdx};saveRun();resultText();
+  Q.retry=wrongIdx.map(i=>Q.ids[i]);
+  $('rsMist').disabled=!Q.retry.length;
   show('result');
 }
-$('rsAgain').onclick=()=>startQuiz(Q.mode,shuffle(Q.ids),Q.minPerQ);
-$('rsMist').onclick=()=>startQuiz('practice',shuffle((mem.stats[curBank.id]||{}).wrong||[]));
-$('rsBack').onclick=()=>curBank.shared?go('b-'+curBank.id):openBank(curBank.id);
+function drawErrors(wrongIdx){
+  $('rsList').innerHTML=wrongIdx.map(k=>{const x=curBank.qs[Q.ids[k]];return `<div class="mistake"><b>${esc(x.q)}</b><div class="note"><span class="y">${t('your_ans')}: ${esc(x.o[Q.answers[k]]??'—')}</span><br><span class="c">${t('correct')}: ${esc(x.o[x.a])}</span></div></div>`}).join('');
+  $('rsListCard').classList.toggle('hide',!wrongIdx.length);
+
+}
+$('rsAgain').onclick=()=>{const retry=Q.retryRun;startQuiz(Q.mode,shuffle(Q.ids),Q.minPerQ);Q.retryRun=retry};
+$('rsMist').onclick=()=>{startQuiz('practice',shuffle(Q.retry));Q.retryRun=true};
+$('rsBack').onclick=()=>curBank.warm||curBank.daily||curBank.review?go('home'):curBank.shared?go('b-'+curBank.id):openBank(curBank.id);
 
 // ---------- home: file type choice ----------
 const HOME={type:store.get('sp_hmtype','mc'),fmt:store.get('sp_hmfmt','written')};
 function renderHomeType(){
+  $('fileIntro').textContent=fw('intro');$('tryImport').textContent=fw('demo');
   document.querySelectorAll('#hmType button').forEach(b=>b.classList.toggle('on',b.dataset.v===HOME.type));
   document.querySelectorAll('#hmFmt button').forEach(b=>b.classList.toggle('on',b.dataset.v===HOME.fmt));
   $('hmFmtBox').classList.toggle('hide',HOME.type!=='open');
@@ -1200,6 +1314,9 @@ $('bkTicket').onclick=startTicket; $('tkDone').onclick=checkTicket; $('tkAgain')
 /*ARENAJS*/
 /*AIJS*/
 /*AUTHJS*/
+/*STUDIOJS*/
+/*IMPORTPARSER*/
+/*IMPORTJS*/
 applyI18n(); renderHomeType(); initTools(); initArena(); route(); Cat.init(); Gate.init(); setTimeout(checkBadges,2500);
 // ---------- Android app (APK) download ----------
 (function(){
@@ -1211,7 +1328,7 @@ applyI18n(); renderHomeType(); initTools(); initArena(); route(); Cat.init(); Ga
   $('iosBtn').onclick=()=>{ help.innerHTML=t('ios_help'); help.classList.remove('hide') };
   $('apkBtn').addEventListener('click',()=>{ help.textContent=t('apk_help'); help.classList.remove('hide') });
 })();
-if('serviceWorker' in navigator && location.protocol==='https:') addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

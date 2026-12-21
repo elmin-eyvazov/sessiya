@@ -18,7 +18,8 @@ function fbStart(){
   if(FB.ready) return FB.ready;
   if(!FB_CONFIG){ FB.loaded=true; return FB.ready=Promise.resolve(null) }
   return FB.ready=(async()=>{
-    for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js']) await loadScript(FB_SDK+f);
+    await loadScript(FB_SDK+'firebase-app-compat.js');
+    await Promise.all(['firebase-auth-compat.js','firebase-firestore-compat.js'].map(f=>loadScript(FB_SDK+f)));
     if(!firebase.apps.length) firebase.initializeApp(FB_CONFIG);
     const auth=firebase.auth(); auth.languageCode=LANG;
     try{ await auth.getRedirectResult() }catch(e){}
@@ -104,7 +105,7 @@ async function deleteAccount(){
   for(const m of (Cat.userMetas||[]).filter(m=>m.uid===u.uid)){ try{ await db.doc('banks/'+m.id).update({hidden:true}) }catch(e){} }
   try{ await db.doc('users/'+u.uid).delete() }catch(e){}
   await u.delete();
-  for(const k of [...SYNC_KEYS,'sp_sync_at','sp_authed']) try{ localStorage.removeItem(k) }catch(e){}
+  for(const k of [...SYNC_KEYS,'sp_practice_'+u.uid,'sp_sync_at','sp_authed']) try{ localStorage.removeItem(k) }catch(e){}
   location.reload();
 }
 function renderProfile(){ drawGoalSeg(); applyTheme(); checkBadges(); renderBadges(); show('profile'); document.title=t('nav_profile')+' | Sessiya+'; renderProgress(); drawActChart(); drawAccount();
@@ -170,7 +171,7 @@ function drawAccount(){
 const Gate={open:false,started:false,
   init(){
     if(!FB_CONFIG) return;
-    const authed=localStorage.getItem('sp_authed')==='1';
+    let authed=false;try{authed=localStorage.getItem('sp_authed')==='1'}catch{}
     this.set(!authed);
     $('gateLang').querySelectorAll('button').forEach(b=>b.onclick=()=>document.querySelector('#lang button[data-l="'+b.dataset.l+'"]').click());
     $('gateRules').onclick=()=>{ const r=$('gateAbout'); if(r.classList.toggle('hide')) return; r.innerHTML=t('about_html') };

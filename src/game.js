@@ -22,7 +22,7 @@ function renderToday(){
   box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">${t('today_title')}</h2><span class="pill acc">🔥 ${s} · ⭐ ${t('lvl',lv.L)}</span></div>
     <div class="note" style="margin-bottom:6px">${t('goal_lbl',n,g)}${n>=g?' ✅':''}</div><div class="bar"><i style="width:${pct}%"></i></div>
     <div class="note" style="margin:10px 0 6px">${t('xp_lbl',x.total,lv.to)}</div><div class="bar"><i style="width:${lpct}%;background:#f59e0b"></i></div>
-    ${planHtml(examPlan())}
+    ${weekly()}${planHtml(examPlan())}
     ${srsDue().length?`<button class="btn acbtn" id="hmReview" style="margin-top:14px;background:#7c3aed">🧠 ${t('srs_btn',Math.min(30,srsDue().length))}</button>`:''}
     <div class="row" style="margin-top:14px;gap:8px"><button class="btn" id="hmDaily">${d.day===dayKey()?t('daily_done',d.score):t('daily_btn')}</button><a class="btn sec" data-h="arena">⚔️ ${t('arena_title')}</a><a class="btn sec" data-h="rating">${t('rating_btn')}</a></div>`;
   $('hmDaily').onclick=startDaily; if($('hmPlan')) $('hmPlan').onclick=()=>startPlan($('hmPlan')); if($('hmReview')) $('hmReview').onclick=()=>startReview($('hmReview'));
@@ -34,9 +34,13 @@ const bankCache={};
 async function startDaily(){
   const btn=$('hmDaily'); if(btn){ btn.disabled=true; btn.textContent=t('loading') }
   try{
-    let src=Cat.staticMetas.filter(m=>m.type==='mc'&&m.lang===(LANG==='ru'?'ru':'az')); if(src.length<3) src=Cat.staticMetas.filter(m=>m.type==='mc');
+    let src=Cat.staticMetas.filter(m=>m.type==='mc'&&m.lang===LANG); if(!src.length) src=Cat.staticMetas.filter(m=>m.type==='mc');
     const rnd=seeded(dayKey()+'|'+LANG); const pool=[];
-    for(const m of src){ if(!bankCache[m.id]) bankCache[m.id]=await Cat.loadQs(m); bankCache[m.id].forEach(q=>pool.push(q)) }
+    try{await Cat.loadPack()}catch{}
+    await Promise.all(src.map(async m=>{if(!bankCache[m.id]?.length)bankCache[m.id]=await Cat.loadQs(m)}));
+    for(const m of src)pool.push(...bankCache[m.id]);
+    if($('v-home').classList.contains('hide'))return;
+    if(!pool.length)throw Error();
     const qs=[]; const used=new Set(); while(qs.length<10&&used.size<pool.length){ const i=Math.floor(rnd()*pool.length); if(!used.has(i)){ used.add(i); qs.push(pool[i]) } }
     curBank={id:'daily',name:t('daily_title'),type:'mc',qs,daily:true}; startQuiz('practice',qs.map((_,i)=>i));
   }catch(e){ if(btn){ btn.disabled=false; btn.textContent=t('load_fail') } }
