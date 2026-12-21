@@ -1204,7 +1204,7 @@ function finish(early){
     show('bank');return
   }
   const done=Q.answers.filter(a=>a!=null).length; let ok=0; const wrongIdx=[];
-  Q.ids.forEach((qi,k)=>{ if(k>=done&&early)return; const x=curBank.qs[qi]; if(Q.answers[k]===x.a)ok++; else wrongIdx.push(k)}); if(done){ statInc('q').then(()=>statInc('a',done)) }
+  Q.ids.forEach((qi,k)=>{ if(early&&Q.answers[k]==null)return; const x=curBank.qs[qi]; if(Q.answers[k]===x.a)ok++; else wrongIdx.push(k)}); if(done){ statInc('q').then(()=>statInc('a',done)) }
   const total=early?Math.max(done,1):Q.ids.length;
   const pct=Math.round(ok/total*100);
   const st=mem.stats[curBank.id]||{wrong:[]};
