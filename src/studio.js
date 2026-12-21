@@ -40,7 +40,7 @@ function checkpoint(){
 function studio(){
  const saved=store.get(resumeKey(),null),meta=Cat.staticMetas.find(m=>m.id===saved?.bank);
  $('welcome').innerHTML=art+'<div class="kicker">'+label(0)+'</div><h1>'+label(1)+'</h1><p class="intro">'+label(2)+'</p><button class="btn" id="quick">'+label(3)+'　→</button>';
- $('quick').onclick=()=>{startWarmup()};
+ $('quick').onclick=()=>{startWarmup()};sprint();
  $('resume').classList.toggle('hide',!meta);
  if(!meta)return;
  $('resume').textContent=label(5)+'　·　'+meta.name+'　'+(saved.i+1)+' / '+saved.ids.length+' →';
@@ -139,3 +139,160 @@ function renderRuns(){
   return `<div class="runLine"><b style="--score:${score}%">${score}%</b><div><strong>${esc(w[r.kind]||r.name)}</strong><div class="note">${t(r.mode==='exam'?'exam_l':'practice_l')} · ${date}</div></div><div>${r.ok} / ${r.total}<div class="note">${Math.floor(r.secs/60)}:${String(r.secs%60).padStart(2,'0')}</div></div></div>`
  }).join('')
 }
+
+// A self-contained round keeps practice checkpoints and exam scores intact.
+const sprint=(()=>{
+ const words={
+ ru:['Спринт · 60 секунд','Один','Вдвоём','Предмет','Старт','За минуту набери как можно больше верных ответов.','У каждого по минуте на одни и те же вопросы. Передайте устройство после первого раунда.','Игрок','Передай устройство второму игроку','Готов','Рекорд','Верно','Лучшая серия','Итоги','Ничья','Победитель','Повторить','Сменить предмет','Разбор ошибок','Твой ответ','Правильный ответ','Закрыть','Новый рекорд!','Нет ошибок','Пропустить','Без ответа','Попробовать ещё','Сначала выбери предмет','Завершить раунд','Скопировать результат','Скопировано','Результат для отправки','Пройти ошибки','Все ошибки исправлены!','Дальше'],
+ az:['Sprint · 60 saniyə','Tək','İki nəfər','Fənn','Başla','Bir dəqiqəyə mümkün qədər çox suala düzgün cavab ver.','Eyni suallar üçün hər oyunçuya bir dəqiqə verilir. İlk raunddan sonra cihazı ötürün.','Oyunçu','Cihazı ikinci oyunçuya ver','Hazıram','Rekord','Düzgün','Ən uzun seriya','Nəticələr','Heç-heçə','Qalib','Yenidən oyna','Fənni dəyiş','Səhvlərin təhlili','Cavabın','Düzgün cavab','Bağla','Yeni rekord!','Səhv yoxdur','Keç','Cavabsız','Yenidən cəhd et','Əvvəlcə fənn seç','Raundu bitir','Nəticəni kopyala','Kopyalandı','Paylaşmaq üçün nəticə','Səhvləri təkrarla','Bütün səhvlər düzəldildi!','Növbəti'],
+ en:['Sprint · 60 seconds','Solo','Two players','Subject','Start','Get as many answers right as you can in one minute.','Each player gets one minute with the same questions. Pass the device after round one.','Player','Pass the device to player two','Ready','Personal best','Correct','Best streak','Results','Draw','Winner','Play again','Change subject','Review mistakes','Your answer','Correct answer','Close','New record!','No mistakes','Skip','Unanswered','Try again','Choose a subject first','End round','Copy score','Copied','Score to share','Retry mistakes','All mistakes corrected!','Next']
+ };
+ const panel=document.createElement('dialog');
+ panel.id='sprint';panel.setAttribute('aria-labelledby','spTitle');
+ document.body.append(panel);
+ let w,topic,duo=false,deck,players,round,deadline,clock,delay,phase,epoch=0,record,recordKey;
+ const button=(id,text,secondary=false)=>`<button type="button" id="${id}" class="btn ${secondary?'sec':''}">${text}</button>`;
+ function clear(){clearInterval(clock);clearTimeout(delay);epoch++}
+ function paint(title,body){
+  panel.innerHTML=`<div class="spTop"><h2 id="spTitle" tabindex="-1">${esc(title)}</h2><button id="spClose" aria-label="${w[21]}">×</button></div>${body}`;
+  $('spClose').onclick=()=>panel.close();
+  panel.scrollTop=0;
+  if(panel.open)$('spTitle').focus({preventScroll:true})
+ }
+ Cat.on(()=>{if(panel.open&&phase==='setup'&&!topic)setup()});
+ panel.onclose=()=>{clear();phase='closed';panel.replaceChildren()};
+ function setup(){
+  clear();phase='setup';w=words[LANG]||words.az;
+  const banks=Cat.staticMetas.filter(b=>b.type==='mc'&&b.count).sort((a,b)=>Number(b.lang===LANG)-Number(a.lang===LANG));
+  paint(w[0],`<div class="spModes">${[1,2].map(i=>`<button aria-pressed="${duo===(i===2)}">${w[i]}</button>`).join('')}</div>
+   <p id="spHint"></p><label for="spTopic">${w[3]}</label><select id="spTopic"></select>
+   <div class="spLine"><span id="spBest"></span>${button('spStart',w[4])}</div><div role="status" id="spError"></div>`);
+  const select=$('spTopic');
+  banks.forEach(b=>select.add(new Option(b.name+' · '+b.lang.toUpperCase(),b.id)));
+  const topicKey='sp_topic_'+(FB.user?.uid||'local')+'_'+LANG;
+  const last=store.get(topicKey,null);
+  if(banks.some(b=>b.id===last))select.value=last;
+  function update(){
+   topic=banks.find(b=>b.id===select.value);
+   recordKey='sp_sprint_'+(FB.user?.uid||'local')+'_'+topic?.id;
+   record=store.get(recordKey,0);
+   $('spBest').textContent=duo?'':w[10]+' · '+record;
+   $('spHint').textContent=w[duo?6:5];
+   panel.querySelectorAll('.spModes button').forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(duo===!!i));b.onclick=()=>{duo=!!i;update()}
+   })
+  }
+  select.onchange=()=>{store.set(topicKey,select.value);update()};update();
+  if(!banks.length){
+   $('spStart').disabled=true;
+   $('spError').textContent=t(Cat.ready?'load_fail':'loading');
+  }
+  $('spStart').onclick=async()=>{
+   if(!topic){setup();$('spError').textContent=t('loading');return}
+   const token=++epoch;
+   panel.querySelectorAll('select,button:not(#spClose)').forEach(el=>el.disabled=true);
+   $('spStart').textContent=t('loading');
+   try{
+    const list=await Cat.loadQs(topic);
+    if(epoch!==token||!panel.open)return;
+    store.set(topicKey,topic.id);
+    deck=list.filter(q=>q.o?.length>=2&&q.o[q.a]!=null);
+    if(!deck.length)throw Error();
+    start()
+   }catch{if(epoch===token){setup();$('spError').textContent=t('load_fail')}}
+  }
+ }
+ function start(){
+  clear();deck=shuffle(deck);players=[];begin()
+ }
+ function begin(){
+  round={right:0,streak:0,best:0,answers:[]};players.push(round);
+  deadline=Date.now()+60000;ask();clock=setInterval(tick,120)
+ }
+ function tick(){
+  if(!panel.open)return clear();
+  const left=Math.max(0,deadline-Date.now());
+  if(!left)return end();
+  $('spTime').textContent=Math.ceil(left/1000)+' s';
+  $('spFill').style.width=left/600+'%';
+  $('spFill').style.background=left<10000?'#ff9865':'#68f6d5'
+ }
+ const player=i=>w[7]+' '+(i+1);
+ function ask(){
+  const i=round.answers.length;
+  if(i>=deck.length||Date.now()>=deadline)return end();
+  phase='playing';
+  paint(duo?player(players.length-1):w[0],`<div class="spMeter"><div><span>${esc(topic.name)}</span><b id="spTime"></b></div><div class="spTrack"><i id="spFill"></i></div></div>
+   <p class="note">${label(11)} ${i+1} / ${deck.length} ${duo?'':' · '+w[11]+' '+round.right+' · ⚡ '+round.streak}</p>
+   <div id="spTask"></div><div class="spLine">${button('spStop',w[28],true)}${button('spSkip',w[24],true)}</div>`);
+  $('spStop').onclick=end;$('spSkip').onclick=()=>answer(null);
+  options(deck[i],answer);tick()
+ }
+ function options(q,onPick){
+  $('spTask').innerHTML='<h3>'+esc(q.q)+'</h3>'+shuffle(q.o.map((_,j)=>j)).map((j,k)=>`<button class="spOption" data-j="${j}"><b>${k+1}</b>${esc(q.o[j])}</button>`).join('');
+  panel.querySelectorAll('.spOption').forEach(b=>b.onclick=()=>onPick(+b.dataset.j))
+ }
+ function mark(q,j){
+  panel.querySelectorAll('.spOption').forEach(b=>{
+   b.disabled=true;
+   if(+b.dataset.j===q.a)b.classList.add('spYes');
+   else if(+b.dataset.j===j)b.classList.add('spNo')
+  })
+ }
+ function answer(j){
+  if(phase!=='playing')return;
+  if(Date.now()>=deadline)return end();
+  phase='feedback';
+  const q=deck[round.answers.length];round.answers.push({q,j});
+  if(j===q.a){round.right++;round.best=Math.max(round.best,++round.streak)}else round.streak=0;
+  if(duo)return ask();
+  mark(q,j);$('spSkip').disabled=true;delay=setTimeout(ask,480)
+ }
+ panel.addEventListener('keydown',e=>{
+  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||!['playing','retry'].includes(phase))return;
+  if(/^[1-9]$/.test(e.key))panel.querySelectorAll('.spOption')[+e.key-1]?.click()
+ });
+ function end(){
+  clear();phase='end';
+  if(duo&&players.length===1){
+   paint(w[8],`<p>${esc(topic.name)}</p>${button('spGo',w[9])}`);
+   $('spGo').onclick=begin;return
+  }
+  const fresh=!duo&&round.right>record;
+  if(fresh){record=round.right;store.set(recordKey,record)}
+  const diff=duo?players[0].right-players[1].right:0;
+  const title=duo?(diff?w[15]+' · '+player(diff>0?0:1):w[14]):fresh?w[22]:w[13];
+  const scores=players.map((p,i)=>`${duo?player(i):w[11]} · ${p.right}/${p.answers.length} · ${w[12]} ${p.best}`);
+  const share='Sessiya+ ⚡ '+w[0]+' · '+topic.name+'\n'+scores.join('\n')+'\nhttps://elmin-eyvazov.github.io/sessiya/#b-'+topic.id;
+  const wrong=p=>p.answers.filter(({q,j})=>j!==q.a);
+  const queue=[...new Set(players.flatMap(p=>wrong(p).map(a=>a.q)))];
+  paint(title,`<div class="spMeter">${esc(topic.name)}${scores.map(s=>'<p>'+esc(s)+'</p>').join('')}${duo?'':w[10]+' · '+record}</div>
+   <div class="spActions">${button('spAgain',w[16])}${button('spSetup',w[17],true)}${button('spCopy',w[29],true)}</div>
+   <div id="spShare"></div>${queue.length?button('spRetry',w[32]+' · '+queue.length):''}
+   ${players.map((p,i)=>`<details><summary>${duo?player(i)+' · ':''}${w[18]} (${wrong(p).length})</summary>${wrong(p).map(({q,j})=>`<p><strong>${esc(q.q)}</strong><br>${w[19]} · ${esc(q.o[j]??w[25])}<br><b>${w[20]} · ${esc(q.o[q.a])}</b></p>`).join('')}</details>`).join('')}`);
+  $('spAgain').onclick=start;$('spSetup').onclick=setup;
+  $('spCopy').onclick=async e=>{
+   const dest=$('spShare');
+   try{await navigator.clipboard.writeText(share);e.target.textContent=w[30]}
+   catch{dest.innerHTML='<textarea readonly aria-label="'+w[31]+'"></textarea>';dest.firstChild.value=share;dest.firstChild.select()}
+  };
+  if(queue.length)$('spRetry').onclick=()=>retry(queue)
+ }
+ function retry(queue){
+  phase='retry';
+  if(!queue.length){
+   phase='done';paint(w[33],button('spSetup',w[17]));$('spSetup').onclick=setup;return
+  }
+  const q=queue[0];
+  paint(w[32]+' · '+queue.length,'<div id="spTask"></div><div id="spAfter"></div>');
+  options(q,j=>{
+   phase='marked';mark(q,j);queue.shift();if(j!==q.a)queue.push(q);
+   $('spAfter').innerHTML=button('spContinue',w[34]);$('spContinue').onclick=()=>retry(queue)
+  })
+ }
+ return function(){
+  const b=document.createElement('button');b.id='spOpen';b.className='btn';
+  b.textContent='⚡ '+words[LANG][0];b.onclick=()=>{setup();panel.showModal()};
+  $('welcome').append(b)
+ }
+})();

@@ -107,3 +107,36 @@ html.dark .hero .btn{color:#0a2d46;background:#76f6d3}
 #recentRuns{grid-column:1/-1;grid-row:3;order:4}
 #v-home:has(#recentRuns:not(.hide))>.tgcard{grid-row:4}
 @media(max-width:500px){#subjectFilters{grid-template-columns:1fr}}
+#welcome #spOpen{margin:8px 0 0 10px;background:#ffffff14;border:1px solid #ffffff80;color:white;backdrop-filter:blur(8px)}
+#welcome #spOpen:hover{background:#ffffff30}
+#sprint{width:min(560px,94vw);max-height:90dvh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);padding:clamp(16px,4vw,28px);box-shadow:0 30px 90px #06133844;overflow-wrap:anywhere}
+#sprint::backdrop{background:#091736a8;backdrop-filter:blur(6px)}
+.spTop,.spLine,.spActions,.spMeter>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.spTop{margin-bottom:18px}
+#spTitle{font-size:21px;margin:0;outline:none!important}
+#spClose{flex:none;border:0;background:var(--soft);color:var(--ink);border-radius:50%;font-size:24px;width:40px;height:40px;cursor:pointer}
+.spModes{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);padding:5px;border-radius:16px}
+.spModes button{border:0;border-radius:12px;padding:12px;background:transparent;font:inherit;font-weight:650;color:var(--ink);cursor:pointer}
+.spModes [aria-pressed=true]{background:#2759d4;color:white;box-shadow:0 3px 9px #1640b330}
+#sprint p{line-height:1.5}#spHint{color:var(--mute);min-height:3em}
+#spTopic,#spShare textarea{display:block;box-sizing:border-box;width:100%;border-radius:12px;padding:12px;font-size:16px;border:1px solid var(--line);background:var(--soft);color:var(--ink);margin-top:7px}
+.spLine,.spActions{margin:16px 0 6px;flex-wrap:wrap}
+#spBest{font-weight:700;color:var(--acc)}
+.spMeter{background:linear-gradient(120deg,#0a2258,#264ccb);padding:18px;color:#fff;border-radius:16px;font-weight:650}
+.spMeter p{margin:10px 0;color:#81ffe1}
+#spTime{white-space:nowrap;font-size:19px;font-variant-numeric:tabular-nums}
+.spTrack{height:6px;border-radius:8px;background:#ffffff25;margin-top:12px;overflow:hidden}
+#spFill{display:block;height:100%}
+.spOption{cursor:pointer;display:flex;align-items:center;gap:12px;font:inherit;font-size:15px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;width:100%;padding:11px;text-align:left;margin-bottom:8px;overflow-wrap:anywhere}
+.spOption b{border-radius:8px;padding:5px 9px;background:var(--soft);color:var(--ink)}
+.spOption:enabled:hover{border-color:var(--acc)}
+.spOption.spYes{background:#d4fae9;color:#064c39;border-color:#13ac81}
+.spOption.spNo{background:#ffe9ed;color:#842838;border-color:#ee7184}
+#sprint details{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+#sprint summary{cursor:pointer;font-weight:650}
+#sprint details b{color:var(--ok)}
+#sprint .btn{white-space:normal;max-width:100%}
+.spActions .btn{flex:1 1 auto}
+#spRetry{width:100%;margin-top:6px}
+@media(max-width:920px){#welcome #spOpen{display:block;margin:10px 0 0}}
+@media(max-width:520px){#welcome #spOpen,#welcome #quick{width:100%}#welcome>svg{top:6px;height:54%}#sprint .btn{font-size:14px;padding:11px}.spOption{font-size:14px}}
