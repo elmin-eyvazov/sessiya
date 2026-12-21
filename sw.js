@@ -1,13 +1,30 @@
-// Sessiya+ service worker: сначала сеть (всегда свежая версия), при отсутствии интернета — кэш.
-const C = 'sessiya-v1';
-const SHELL = ['./', 'index.html', 'data/catalog.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/favicon.svg'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting() });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
-self.addEventListener('fetch', e => {
-  const r = e.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin) return;
-  e.respondWith(fetch(r).then(res => {
-    if (res.ok) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)) }
-    return res;
-  }).catch(() => caches.match(r, { ignoreSearch: r.mode === 'navigate' }).then(m => m || (r.mode === 'navigate' ? caches.match('index.html') : undefined))));
+// Keep this app's cache separate from other projects on the same Pages origin.
+const prefix='sessiya:'+self.registration.scope+':';
+const current=prefix+'v3';
+const local=path=>new URL(path,self.registration.scope).href;
+const shell=['index.html','data/catalog.json','manifest.webmanifest','icons/icon-192.png','icons/favicon.svg'];
+self.addEventListener('install',event=>{
+ event.waitUntil(caches.open(current).then(cache=>cache.addAll(shell.map(local))).then(()=>self.skipWaiting()))
+});
+self.addEventListener('activate',event=>{
+ event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==current).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
+});
+self.addEventListener('fetch',event=>{
+ const req=event.request;
+ if(req.method!=='GET'||!req.url.startsWith(self.registration.scope)||req.headers.has('range'))return;
+ const path=req.url.slice(self.registration.scope.length).split('?')[0];
+ if(path&&!shell.includes(path)&&!/^data\/(practice|banks\/[\w-]+)\.json$/.test(path))return;
+ const key=local(path||'index.html');
+ const response=fetch(req).catch(()=>null);
+ event.waitUntil(response.then(async res=>{
+  if(!res?.ok||res.redirected)return;
+  const copy=res.clone();
+  const cache=await caches.open(current);
+  await cache.put(key,copy)
+ }).catch(()=>{}));
+ event.respondWith(response.then(async res=>{
+  if(res&&res.status<500)return res;
+  const cache=await caches.open(current);
+  return await cache.match(key)||res||Response.error()
+ }))
 });

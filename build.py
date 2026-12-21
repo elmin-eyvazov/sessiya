@@ -5,12 +5,28 @@ import json, os, html, shutil, datetime
 BASE = 'https://elmin-eyvazov.github.io/sessiya/'   # при переезде на свой домен поменять здесь
 
 a = open('src/app.html', encoding='utf-8').read()
-for k, f in (('/*TOOLSJS*/', 'tools.js'), ('/*GAMEJS*/', 'game.js'), ('/*ARENAJS*/', 'arena.js'), ('/*AIJS*/', 'ai.js'), ('/*AUTHJS*/', 'auth.js'), ('/*PARSER*/', 'parser.js'), ('/*SETS*/', 'sets.js'), ('/*I18N*/', 'i18n.js')):
+for k, f in (('/*IMPORTCSS*/','import.css'),('/*IMPORTJS*/','import.js'),('/*IMPORTPARSER*/','import-parser.js'),('/*STUDIOCSS*/','studio.css'),('/*STUDIOJS*/','studio.js'),('/*TOOLSJS*/', 'tools.js'), ('/*GAMEJS*/', 'game.js'), ('/*ARENAJS*/', 'arena.js'), ('/*AIJS*/', 'ai.js'), ('/*AUTHJS*/', 'auth.js'), ('/*PARSER*/', 'parser.js'), ('/*SETS*/', 'sets.js'), ('/*I18N*/', 'i18n.js')):
     a = a.replace(k, open('src/' + f, encoding='utf-8').read())
 a = a.replace('%%BASE%%', BASE)
 for out in ('index.html', '404.html'):
     open(out, 'w', encoding='utf-8').write(a)
 print('built', len(a))
+
+# One lazy download for review sessions and offline study.
+with open('data/catalog.json',encoding='utf-8') as source:
+    metadata=json.load(source)['banks']
+pack={}
+for meta in metadata:
+    if meta.get('hidden'): continue
+    with open('data/banks/'+meta['id']+'.json',encoding='utf-8') as source:
+        qs=json.load(source)['qs']
+    if len(qs)!=meta['count'] or not qs: raise ValueError(meta['id'])
+    for q in qs:
+        if not q['q'].strip() or (meta['type']=='mc' and not 0<=q['a']<len(q['o'])):
+            raise ValueError(meta['id'])
+    pack[meta['id']]=qs
+with open('data/practice.json','w',encoding='utf-8') as out:
+    json.dump(pack,out,ensure_ascii=False,separators=(',',':'))
 
 # ---------- SEO pages ----------
 E = lambda s: html.escape(str(s or ''), quote=True)
