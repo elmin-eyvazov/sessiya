@@ -7,6 +7,7 @@
 <meta name="google-site-verification" content="lP3hxovqAq7WJnPxLm0JtIpXFez7lgq6jF0V_5w3Gco" />
 <title>Sessiya+ — tələbə üçün testlər, kartlar və alətlər</title>
 <meta name="description" content="Sessiya+ — Azərbaycan tələbələri üçün sessiyaya hazırlıq: testlər, kartlar, imtahan biletləri, süni intellektlə test yaratma, dostlarla duel, bal kalkulyatoru.">
+<meta name="author" content="Elmin Eyvazov">
 <meta name="theme-color" content="#2f5bea">
 <script>try{var th=JSON.parse(localStorage.getItem('sp_theme')||'"light"');if(th==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-192.png" sizes="192x192">
@@ -325,6 +326,46 @@ html.dark .hero .btn{color:#0a2d46;background:#76f6d3}
 @media(max-width:520px){#welcome #mixOpen{width:100%}#welcome>svg{height:44%}.mixFields{gap:6px}.mixFields label{min-width:0;display:flex;flex-direction:column;justify-content:space-between}}
 
 
+/* Contact and study tools */
+.spLink,.spReport,#helpTop,.spClose{appearance:none;cursor:pointer;font:inherit;background:none;border:0;color:var(--acc);font-weight:650}
+#helpTop{flex:none;width:34px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:50%;font-size:18px}
+#helpTop:hover,.spClose:hover{background:var(--acc2)}
+.spCredit{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;justify-content:center;margin:14px auto;font-size:13px;color:var(--mute)}
+.spCredit a,.spPerson a{color:var(--acc);text-decoration:none;font-weight:650}
+.spCredit a:hover,.spPerson a:hover,.spLink:hover,.spReport:hover{text-decoration:underline}
+.spCredit strong{color:var(--ink)}
+.spPanel{border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(540px,94vw);padding:0;max-height:90vh;max-height:90dvh;margin:auto;border-radius:22px;box-shadow:0 20px 80px #0a19384a;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
+.spPanel::backdrop{background:#071632a6}
+.spBar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px;z-index:2}
+.spBar h2{font-size:20px;margin:0}
+.spClose{font-size:25px;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--ink)}
+.spContent{padding:18px 20px 24px}
+.spPerson{border-radius:16px;background:linear-gradient(120deg,#102456,#2456bb);padding:18px;color:white;display:flex;gap:14px;align-items:center;font-size:14px}
+.spPerson a{color:#9cfce8}
+.spPerson strong{display:block;font-size:20px;margin:3px 0 7px}
+.spPerson small{color:#d6e6ff;font-size:13px}
+.spPerson>span{border:1px solid #ffffff4a;border-radius:50%;height:48px;width:48px;display:grid;place-items:center;background:#ffffff19;color:#a1ffef;font-size:19px;font-weight:800;flex:none}
+.spContent h3{font-size:17px;margin:22px 0 10px;line-height:1.4}
+.spContent details{border-bottom:1px solid var(--line);font-size:15px}
+.spContent summary{cursor:pointer;padding:13px 0;font-weight:650}
+.spContent p{margin:0 0 14px;line-height:1.55}
+.spContent label{display:block;font-weight:600;font-size:14px;margin:10px 0}
+.spContent textarea,.spContent select{display:block;margin-top:6px;border-radius:10px;padding:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:16px;font-weight:400;resize:vertical;width:100%}
+#spNotice{font-size:14px;margin-top:10px;color:var(--mute)}
+.spPanel .row,#studyExtras{flex-wrap:wrap;gap:9px}
+#spProgress{accent-color:var(--acc);width:100%;height:10px}
+#spKey:not(:empty){background:var(--okbg);padding:16px;border-radius:12px;font-weight:600}
+#studyExtras{margin:10px 0 14px}
+.spReport{padding:8px 0 0;font-size:13px}
+#personalTutor .note{line-height:1.5;margin:15px 0 8px}
+#personalTutor{overflow-wrap:anywhere}
+#personalTutor h3{font-size:16px;border-top:1px solid var(--line);padding-top:16px}
+#personalTutor p{line-height:1.55}
+#personalTutor .btn,.spPanel .btn,#studyExtras .btn{white-space:normal;max-width:100%}
+@media(max-width:540px){header{gap:6px}#helpTop{width:30px;height:30px;font-size:16px}.spPerson{padding:14px;gap:10px}.spPerson>span{display:none}.spContent{padding:14px}.spBar{padding:10px 14px}.spCredit{gap:7px}.spPanel .btn{font-size:14px;padding:11px 13px}}
+
+
+
 #v-import{max-width:760px;margin:auto;overflow-wrap:anywhere}
 .fileTop,.fileChoices,.fileActions,.fileCounts{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
 .fileTop{justify-content:space-between;margin-bottom:12px}
@@ -365,6 +406,7 @@ html.dark .hero .btn{color:#0a2d46;background:#76f6d3}
   <div class="logo" id="logo">Sessiya<b>+</b></div>
   <nav><a data-go="home" data-i="nav_home"></a><a data-go="catalog" data-i="nav_catalog"></a><a data-go="arena" data-i="arena_title"></a><a data-go="tools" data-i="nav_tools"></a><a data-go="profile" data-i="nav_profile"></a></nav>
   <div class="lang" id="lang"><button data-l="az">AZ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+<button type="button" id="helpTop" data-help>?</button>
 </header>
 
 <!-- HOME -->
@@ -673,7 +715,7 @@ html.dark .hero .btn{color:#0a2d46;background:#76f6d3}
   </div>
   <div class="card"><h2 style="margin:0 0 6px">🏅 <span data-i="badges_title"></span></h2><div id="pfBadges"></div></div>
   <div class="card">
-    <h2 data-i="settings_title"></h2>
+    <h2 data-i="settings_title"></h2><div class="spCredit"><span><span data-creator></span> <strong>Elmin Eyvazov</strong></span><a href="https://github.com/elmin-eyvazov" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/sessiya_plus" target="_blank" rel="noopener noreferrer">@sessiya_plus ↗</a><button type="button" class="spLink" data-help></button></div>
     <div class="note" style="margin-bottom:6px" data-i="lang_title"></div>
     <div class="seg" id="pfLang"><button data-l="az">Azərbaycanca</button><button data-l="ru">Русский</button><button data-l="en">English</button></div>
     <div class="note" style="margin:16px 0 6px" data-i="theme_title"></div>
@@ -715,7 +757,7 @@ html.dark .hero .btn{color:#0a2d46;background:#76f6d3}
 </section>
 
 <section id="v-about" class="hide">
-  <div class="card about"><h1 style="margin:0 0 10px" data-i="about_link"></h1><div id="abBody"></div></div>
+  <div class="card about"><h1 style="margin:0 0 10px" data-i="about_link"></h1><div class="spCredit"><span><span data-creator></span> <strong>Elmin Eyvazov</strong></span><a href="https://github.com/elmin-eyvazov" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/sessiya_plus" target="_blank" rel="noopener noreferrer">@sessiya_plus ↗</a><button type="button" class="spLink" data-help></button></div><div id="abBody"></div></div>
 </section>
 
 <section id="v-game" class="hide"><div class="card" id="gmBox"></div></section>
@@ -741,10 +783,12 @@ html.dark .hero .btn{color:#0a2d46;background:#76f6d3}
   </div>
   <a id="gateApk" class="btn sec hide" href="app/sessiya.apk" download="Sessiya.apk" style="display:block;text-align:center;text-decoration:none;margin-top:12px" data-i="apk_btn"></a>
   <p class="note" style="text-align:center;margin-top:14px"><a id="gateRules" style="color:var(--mute);cursor:pointer;text-decoration:underline" data-i="gate_rules"></a></p>
+  <div class="spCredit"><span><span data-creator></span> <strong>Elmin Eyvazov</strong></span><a href="https://github.com/elmin-eyvazov" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/sessiya_plus" target="_blank" rel="noopener noreferrer">@sessiya_plus ↗</a><button type="button" class="spLink" data-help></button></div>
   <div id="gateAbout" class="card about hide" style="font-size:14px"></div>
 </div></div>
 <nav class="tabbar" id="tabbar"><a data-go="home"><span class="ti">🏠</span><span data-i="nav_home"></span></a><a data-go="catalog"><span class="ti">📝</span><span data-i="nav_catalog"></span></a><a data-go="arena"><span class="ti">⚔️</span><span data-i="arena_title"></span></a><a data-go="tools"><span class="ti">🧮</span><span data-i="nav_tools"></span></a><a data-go="profile"><span class="ti">👤</span><span data-i="nav_profile"></span></a></nav>
-<footer><div data-i="footer"></div><p style="margin-top:8px"><a data-h="about" href="#about" data-i="about_link">Sayt haqqında</a> · <a href="t/" data-i="all_banks_link">📚 Bütün test bankları və suallar</a> · <a href="app/sessiya.apk" download="Sessiya.apk" data-i="apk_link">🤖 Android tətbiqi (APK)</a> · <a href="https://t.me/sessiya_plus" target="_blank" rel="noopener">📢 Telegram</a></p></footer>
+<dialog id="spHelp" class="spPanel" aria-labelledby="helpTitle"></dialog><dialog id="spCards" class="spPanel" aria-labelledby="spCardTitle"></dialog>
+<footer><div class="spCredit"><span><span data-creator></span> <strong>Elmin Eyvazov</strong></span><a href="https://github.com/elmin-eyvazov" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/sessiya_plus" target="_blank" rel="noopener noreferrer">@sessiya_plus ↗</a><button type="button" class="spLink" data-help></button></div><div data-i="footer"></div><p style="margin-top:8px"><a data-h="about" href="#about" data-i="about_link">Sayt haqqında</a> · <a href="t/" data-i="all_banks_link">📚 Bütün test bankları və suallar</a> · <a href="app/sessiya.apk" download="Sessiya.apk" data-i="apk_link">🤖 Android tətbiqi (APK)</a> · <a href="https://t.me/sessiya_plus" target="_blank" rel="noopener">📢 Telegram</a></p></footer>
 </div>
 
 <script>
@@ -1121,7 +1165,7 @@ function uniName(id){const u=UNIS.find(x=>x[0]===id);return u?u[1]:id}
 // ---------- i18n ----------
 let LANG=store.get('sp_lang',null)||((navigator.language||'').startsWith('ru')?'ru':'az');
 function t(k,...a){let s=(I18N[LANG]&&I18N[LANG][k])??I18N.az[k]??k; a.forEach((v,i)=>s=s.replace('{'+i+'}',v)); return s}
-function applyI18n(){document.documentElement.lang=LANG;
+function applyI18n(){document.documentElement.lang=LANG;supportLabels();
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i); if(/<[a-z]/.test(v)) el.innerHTML=v; else el.textContent=v});
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
@@ -1716,7 +1760,7 @@ $('qzStop').onclick=()=>{if(Q.mode==='exam')return checkExam();commitAnswer();fi
 $('qzTts').onclick=speakQ; try{ speechSynthesis.onvoiceschanged=()=>updTtsBtn() }catch(e){}
 $('qzFav').onclick=()=>{ if(!Q||curBank.daily) return; toggleFav(curBank.id,Q.ids[Q.i]); drawFavBtn(); syncBkFav() };
 document.addEventListener('keydown',e=>{
-  if($('v-quiz').classList.contains('hide')||$('examCheck').open)return;
+  if($('v-quiz').classList.contains('hide')||$('examCheck').open||$('spHelp').open)return;
   if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return; if(e.key==='Enter'){if(e.target.closest('button,summary')&&!e.target.disabled)return;e.preventDefault();next();return}
   const n=+e.key; if(n>=1&&n<=Q.order.length)pick(Q.order[n-1]);
 });
@@ -2818,9 +2862,12 @@ $('leavePractice').onclick=()=>{checkpoint();go('home')};
 function tutorPlan(bank,run,wrong){
  const missed=wrong.map(i=>run.ids[i]);
  const tokens=q=>new Set(q.toLowerCase().match(/[\p{L}\d]{4,}/gu)||[]);
+ const seen=new Set(run.ids);
  const weak=new Set(missed.flatMap(i=>[...tokens(bank.qs[i].q)]));
- const similar=bank.qs.map((x,i)=>({i,score:[...tokens(x.q)].filter(w=>weak.has(w)).length}))
- .filter(o=>o.score&&!run.ids.includes(o.i)&&Array.isArray(bank.qs[o.i].o))
+ const freq=new Map();
+ for(const item of bank.qs)for(const w of tokens(item.q))if(weak.has(w))freq.set(w,(freq.get(w)||0)+1);
+ const similar=bank.qs.map((x,i)=>({i,score:[...tokens(x.q)].reduce((n,w)=>n+(freq.has(w)?Math.log((bank.qs.length+1)/(freq.get(w)+1)):0),0)}))
+ .filter(o=>o.score&&!seen.has(o.i)&&Array.isArray(bank.qs[o.i].o))
  .sort((a,b)=>b.score-a.score).slice(0,5).map(o=>o.i);
  return [...new Set([...missed,...similar])];
 }
@@ -2837,8 +2884,13 @@ function mountTutor(wrong){
  add('p',L('Səhv','Ошибок','Incorrect')+' · '+(wrong.length-skipped)+'   /   '+L('Boş','Пропусков','Skipped')+' · '+skipped);
  const test=add('button',L('Fərdi test','Персональный тест','Personal test')+' · '+ids.length);
  test.className='btn';test.onclick=()=>{if(Q!==run||curBank!==bank)return;startQuiz('practice',shuffle(ids.slice()));Q.retryRun=true};
- let offset=0;const batch=wrong.slice(0,5);
- add('p',L('Təhlil üçün Gemini-yə göndəriləcək sual və cavab sayı','Для разбора в Gemini будут отправлены вопросы и ответы. За один раз до','Questions and answers to send to Gemini for review')+' · '+batch.length);
+ let offset=0;
+ const disclosure=add('p','');disclosure.className='note';
+ function describe(){
+ const n=Math.min(5,wrong.length-offset);
+ disclosure.textContent=L('Düyməyə basdıqda Gemini-yə göndəriləcək sual və cavabların sayı: '+n+'.','По нажатию кнопки Gemini получит вопросы и ответы для разбора ('+n+').','The button sends questions and answers to Gemini for review ('+n+').')
+ }
+ describe();
  const ask=add('button',L('Səhvləri izah et','Отправить и разобрать','Send and explain'));ask.className='btn sec';
  const status=add('p','');
  ask.onclick=async()=>{
@@ -2853,8 +2905,8 @@ function mountTutor(wrong){
  status.textContent=L('AI səhv edə bilər.','ИИ может ошибаться.','AI can make mistakes.');
  notes.forEach((n,i)=>{add('h3',data[i].q);add('p',n.why);add('p','→ '+n.tip)});
  offset+=data.length;
- if(offset>=wrong.length)ask.remove();
- else {ask.disabled=false;ask.textContent=L('Növbəti','Разобрать следующие','Review next')+' · '+Math.min(5,wrong.length-offset)}
+ if(offset>=wrong.length){ask.remove();disclosure.remove()}
+ else {describe();ask.disabled=false;ask.textContent=L('Növbəti','Разобрать следующие','Review next')+' · '+Math.min(5,wrong.length-offset)}
  }catch(e){status.textContent=aiErrText(e);ask.disabled=false}
  };
 }
@@ -2862,7 +2914,7 @@ function mountTutor(wrong){
 
 function resultText(){
  const {ok,total,done,secs,early,wrongIdx}=Q.summary;
- drawErrors(wrongIdx);mixReport();mountTutor(wrongIdx);
+ drawErrors(wrongIdx);mixReport();mountTutor(wrongIdx);studyExtras(wrongIdx);
  $('rsDetail').textContent=t('rs_detail',ok,total,Math.floor(secs/60),secs%60)+(Q.mode==='exam'&&!early?' · '+t('rs_scale',Math.round(ok/total*50),Math.round(ok/total*50)>=17?t('rs_pass'):t('rs_fail')):'');
  $('breakdown').innerHTML=[ok,done-ok,total-done].map((n,i)=>'<span>'+label(6+i)+' <b>'+n+'</b></span>').join('');
  $('rsScore').style.setProperty('--pct',Math.round(ok/total*100)+'%');
@@ -3172,6 +3224,109 @@ function mixReport(){
  `<div><span>${esc(s.name)}</span><b>${s.ok} / ${s.total}</b><progress max="${s.total}" value="${s.ok}"></progress></div>`).join('');
  $('breakdown').after(out)
 }
+
+
+// Support and revision tools. No messages are submitted by the app.
+function helpText(az,ru,en){return LANG==='ru'?ru:LANG==='en'?en:az}
+function supportLabels(){
+ const l=helpText;
+ document.querySelectorAll('[data-help]').forEach(b=>{
+ const label=l('Texniki dəstək','Техподдержка','Support');
+ b.title=label;b.setAttribute('aria-label',label);
+ if(b.id!=='helpTop')b.textContent=label;
+ });
+ document.querySelectorAll('[data-creator]').forEach(e=>e.textContent=l('Layihənin müəllifi','Автор проекта','Created by'));
+}
+function showSupport(ref){
+ const l=helpText, d=$('spHelp');
+ const faq=[
+ [l('Hesaba necə daxil olum?','Как войти в аккаунт?','How do I sign in?'),l('Google və ya e-poçtu seç. İrəliləyişini görmək üçün əvvəlki hesabdan istifadə et.','Выбери Google или вход по почте. Чтобы увидеть прежний прогресс, используй тот же аккаунт.','Choose Google or email. Use your original account to access your progress.')],
+ [l('Testi necə yükləyim?','Как загрузить свой тест?','How do I import a test?'),l('Ana səhifədə test yükləmə bölməsini aç. Faylı seç və yadda saxlamazdan əvvəl sualları və cavabları yoxla.','На главной выбери «Загрузить тест». Добавь файл и проверь вопросы и правильные ответы перед сохранением.','Choose the upload option on the home page. Select a file and check questions and answers before saving.')],
+ [l('Səhvləri necə təkrar edim?','Как повторить ошибки?','How do I review mistakes?'),l('Nəticələrdə kartları aç. Cavabı xatırla, sonra yoxla. Çətin suallar yenidən göstəriləcək.','Открой карточки в результатах. Вспомни ответ и проверь себя. Сложные вопросы появятся снова.','Open the review cards in your results. Recall each answer and check it. Difficult cards will come back.')],
+ [l('AI cavab vermir','ИИ не отвечает','AI is unavailable'),l('İnterneti və gündəlik limiti yoxla. Kartlarla təkrar AI olmadan da işləyir.','Проверь интернет и дневной лимит. Пока ИИ недоступен, повторяй материал по карточкам.','Check your connection and daily limit. Review cards also work without AI.')],
+ [l('Sualda səhv var','В вопросе ошибка','A question is wrong'),l('Nəticələrdə sualın yanındakı düymə ilə səhvi bildir. Düzəlişi və mənbəni yaz.','Под нужным вопросом в результатах выбери «Сообщить об ошибке». Укажи исправление и источник.','Select Report an error below the question in your results. Include a correction and a source.')]
+ ];
+ const topics=[l('Sayt xətası','Ошибка сайта','Site issue'),l('Sual və cavab','Вопрос или ответ','Question or answer'),l('Hesaba giriş','Вход в аккаунт','Sign-in'),l('Təklif','Предложение','Suggestion')];
+ const contact=l('Texniki dəstək','Техподдержка','Support');
+ const report=l('Müraciət hazırla','Подготовить обращение','Prepare a report');
+ d.innerHTML='<div class="spBar"><h2 id="helpTitle">'+contact+'</h2><button type="button" class="spClose" autofocus aria-label="'+l('Bağla','Закрыть','Close')+'">×</button></div>'+
+ '<div class="spContent"><div class="spPerson"><span aria-hidden="true">EE</span><div><small data-creator></small><strong>Elmin Eyvazov</strong><a href="https://github.com/elmin-eyvazov" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a href="https://t.me/sessiya_plus" target="_blank" rel="noopener noreferrer">@sessiya_plus ↗</a></div></div>'+
+ '<h3>'+l('Tez-tez verilən suallar','Частые вопросы','Common questions')+'</h3>'+
+ faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+
+ '<form id="spForm"><h3>'+report+'</h3><label>'+l('Mövzu','Тема','Topic')+'<select id="spTopic">'+topics.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select></label>'+
+ '<label>'+l('Təsvir','Что произошло?','What happened?')+'<textarea rows="4" required maxlength="650" id="spBody" placeholder="'+l('Addımları və gözlədiyin nəticəni yaz','Опиши шаги и ожидаемый результат','Describe the steps and expected result')+'"></textarea></label>'+
+ '<p class="note">'+l('GitHub müraciətləri açıqdır. Şəxsi məlumat və parol yazma. Göndərməzdən əvvəl GitHub-da mətni yoxla.','Обращения на GitHub публичны. Не указывай личные данные и пароли. Перед отправкой проверь текст на GitHub.','GitHub issues are public. Omit personal data and passwords. Review your draft on GitHub before submitting.')+'</p>'+
+ '<div class="row"><button type="submit" class="btn">'+l('GitHub-da aç','Открыть в GitHub','Open in GitHub')+' ↗</button><button type="button" class="btn sec" id="spCopy">'+l('Kopyala','Скопировать','Copy')+'</button></div><div id="spNotice" role="status"></div></form></div>';
+ supportLabels();
+ d.querySelector('.spClose').onclick=()=>d.close();
+ const body=$('spBody'),topic=$('spTopic'),notice=$('spNotice');
+ if(ref){topic.value='1';body.value=ref+'\n'}
+ body.oninput=()=>{body.setCustomValidity('');notice.textContent=''};
+ const valid=()=>{body.setCustomValidity(body.value.trim()&&body.value.trim()!==ref?'':l('Təsviri əlavə et','Добавь описание','Add a description'));return body.reportValidity()};
+ $('spCopy').onclick=async()=>{
+ if(!valid())return;
+ try{await navigator.clipboard.writeText(topics[topic.value]+'\n'+body.value.trim());notice.textContent=l('Kopyalandı','Скопировано','Copied')}
+ catch{body.select();notice.textContent=l('Mətni əl ilə kopyala','Скопируй выделенный текст','Copy the selected text')}
+ };
+ $('spForm').onsubmit=e=>{
+ e.preventDefault();if(!valid())return;
+ const url=new URL('https://github.com/elmin-eyvazov/sessiya/issues/new');
+ url.searchParams.set('title','[Sessiya+] '+topics[topic.value]);url.searchParams.set('body',body.value.trim());
+ window.open(url.href,'_blank','noopener,noreferrer');
+ notice.textContent=l('Müraciəti GitHub-da tamamla','Заверши отправку на GitHub','Submit the report on GitHub');
+ };
+ d.showModal();d.scrollTop=0;
+ if(ref){body.focus();body.setSelectionRange(body.value.length,body.value.length)}
+}
+document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>showSupport());
+function studyExtras(wrong){
+ const l=helpText,d=$('spCards'),run=Q,bank=curBank;
+ $('studyExtras')?.remove();
+ if(!wrong.length)return;
+ const items=wrong.map(k=>{const id=run.ids[k],x=bank.qs[id];return {q:x.q,a:x.o[x.a],id,chosen:x.o[run.answers[k]]??'—'}});
+ const bar=document.createElement('div');bar.id='studyExtras';bar.className='row';
+ $('rsList').before(bar);
+ function action(where,label,cb){
+ const b=document.createElement('button');b.className='btn sec small';b.textContent=label;b.onclick=cb;where.append(b);return b
+ }
+ const cards=l('Təkrar kartları','Карточки по ошибкам','Review cards');
+ action(bar,cards,()=>{
+ let stack=items.slice(),done=0;
+ d.innerHTML='<div class="spBar"><h2 id="spCardTitle"></h2><button class="spClose" autofocus aria-label="'+l('Bağla','Закрыть','Close')+'">×</button></div><div class="spContent" aria-live="polite"><p id="spCount"></p><progress id="spProgress"></progress><h3 id="spQuestion"></h3><p id="spKey"></p><div id="spActions" class="row"></div></div>';
+ $('spCardTitle').textContent=cards;d.querySelector('.spClose').onclick=()=>d.close();
+ function draw(){
+ const controls=$('spActions'),current=stack[0];controls.replaceChildren();
+ $('spCount').textContent=l('Yadda qaldı','Запомнил','Mastered')+' · '+done+' / '+items.length;
+ $('spProgress').max=items.length;$('spProgress').value=done;
+ $('spQuestion').textContent=current?current.q:l('Bütün kartları təkrarladın!','Все карточки пройдены!','All cards reviewed!');
+ $('spKey').textContent='';
+ if(!current){action(controls,l('Bağla','Готово','Done'),()=>d.close()).focus();return}
+ const reveal=action(controls,l('Cavabı göstər','Показать ответ','Show answer'),()=>{
+ $('spKey').textContent=current.a;controls.replaceChildren();
+ action(controls,l('Təkrar et','Повторить ещё','Review again'),()=>{stack.push(stack.shift());draw()}).focus();
+ action(controls,l('Bilirəm','Знаю','Got it'),()=>{stack.shift();done++;draw()}).className='btn small'
+ });reveal.focus();d.scrollTop=0
+ }
+ d.showModal();draw()
+ });
+ action(bar,l('Konspekti endir','Скачать конспект','Download notes')+' · TXT',()=>{
+ const notes=items.map((x,i)=>[String(i+1)+'. '+x.q,t('your_ans')+' — '+x.chosen,t('correct')+' — '+x.a].join('\n')).join('\n\n');
+ const text='Sessiya+  /  '+cards+'\n\n'+notes;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}));a.download='Sessiya-review.txt';a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ if(!$('spCopyNotes'))action(bar,l('Konspekti kopyala','Скопировать конспект','Copy notes'),async()=>{
+ try{await navigator.clipboard.writeText(text);toast(l('Kopyalandı','Скопировано','Copied'))}
+ catch{const box=document.createElement('textarea');box.readOnly=true;box.rows=6;box.style.width='100%';box.value=text;bar.append(box);box.select()}
+ }).id='spCopyNotes'
+ });
+ $('rsList').querySelectorAll('.mistake').forEach((el,i)=>{
+ const b=action(el,l('Səhvi bildir','Сообщить об ошибке','Report an error'),()=>{
+ const id=bank.id;
+ const known=bank.src==='static'&&!bank.mix&&!bank.review&&!bank.daily&&Cat.staticMetas.some(m=>m.id===id);
+ showSupport(known?'Sessiya+ / '+id+' / № '+(items[i].id+1):'')
+ });b.className='spReport'
+ });
+}
+
 
 // Read explicit keys only. Keep unanswered and mixed items instead of discarding them.
 function readStudyFile(text){
