@@ -1,6 +1,6 @@
 // Keep this app's cache separate from other projects on the same Pages origin.
 const prefix='sessiya:'+self.registration.scope+':';
-const current=prefix+'v3';
+const current=prefix+'v4';
 const local=path=>new URL(path,self.registration.scope).href;
 const shell=['index.html','data/catalog.json','manifest.webmanifest','icons/icon-192.png','icons/favicon.svg'];
 self.addEventListener('install',event=>{
@@ -28,3 +28,4 @@ self.addEventListener('fetch',event=>{
   return await cache.match(key)||res||Response.error()
  }))
 });
+
