@@ -23,14 +23,32 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  assert.match(await p.innerText('.spMeter'),/1\/2/);
  await click('#spRetry');await correct();await click('#spContinue');await click('#spSetup');
  assert.match(await p.innerText('#spBest'),/1$/);
- await click('.spModes button:last-child');await click('#spStart');
- const q=await question();await correct();await click('#spStop');
- assert.equal(await p.locator('#spTask,.spMeter').count(),0);
- await click('#spGo');assert.equal(q,await question());
+ assert.equal(await p.locator('.spModes').count(),0);
+ await click('#spStart');
  await p.evaluate(()=>{const n=Date.now();Date.now=()=>n+61000});
  await p.waitForSelector('#spAgain');
- assert.match(await p.innerText('#spTitle'),/Игрок 1/);
  await click('#spClose');await p.reload();await open();assert.match(await p.innerText('#spBest'),/1$/);
+ await click('#spClose');await click('#mixOpen');
+ assert(await p.isDisabled('#mixStart'));
+ for(let i=0;i<3;i++)await p.locator('#mixList input').nth(i).check();
+ await p.selectOption('#mixSize','5');
+ assert(await p.evaluate(()=>{const d=document.querySelector('#mixDialog');return d.scrollWidth<=d.clientWidth}));
+ await click('#mixStart');
+ assert.deepEqual(await p.evaluate(()=>[Q.mode,Q.ids.length,new Set(curBank.refs).size,new Set(curBank.subjects.map(b=>b.id)).size]),['exam',5,5,3]);
+ for(let i=0;i<5;i++){
+  if(i!==0)await p.evaluate(()=>pick(curBank.qs[Q.ids[Q.i]].a));
+  await click('#qzNext')
+ }
+ await click('#examSubmit');await p.waitForSelector('#mixReport');
+ assert.equal(await p.locator('#mixReport progress').count(),3);
+ assert.deepEqual(await p.evaluate(()=>[Q.summary.ok,Q.retry.length]),[4,1]);
+ await click('#rsMist');await click('.opt');await click('#qzNext');
+ await click('#rsBack');await click('#mixOpen');
+ assert.equal(await p.locator('#mixList input:checked').count(),3);
+ await p.selectOption('#mixMode','practice');await click('#mixStart');await click('.opt');
+ assert(await p.innerText('#feedback'));await click('#qzStop');
+ await click('#rsBack');await click('#quick');await click('.opt');await click('#qzStop');
+ assert.equal(await p.locator('#mixReport').count(),0);
  assert.deepEqual(errors,[]);console.log('Sprint PASS');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
