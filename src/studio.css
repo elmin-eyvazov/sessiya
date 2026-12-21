@@ -115,9 +115,6 @@ html.dark .hero .btn{color:#0a2d46;background:#76f6d3}
 .spTop{margin-bottom:18px}
 #spTitle{font-size:21px;margin:0;outline:none!important}
 #spClose{flex:none;border:0;background:var(--soft);color:var(--ink);border-radius:50%;font-size:24px;width:40px;height:40px;cursor:pointer}
-.spModes{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);padding:5px;border-radius:16px}
-.spModes button{border:0;border-radius:12px;padding:12px;background:transparent;font:inherit;font-weight:650;color:var(--ink);cursor:pointer}
-.spModes [aria-pressed=true]{background:#2759d4;color:white;box-shadow:0 3px 9px #1640b330}
 #sprint p{line-height:1.5}#spHint{color:var(--mute);min-height:3em}
 #spTopic,#spShare textarea{display:block;box-sizing:border-box;width:100%;border-radius:12px;padding:12px;font-size:16px;border:1px solid var(--line);background:var(--soft);color:var(--ink);margin-top:7px}
 .spLine,.spActions{margin:16px 0 6px;flex-wrap:wrap}
@@ -140,3 +137,22 @@ html.dark .hero .btn{color:#0a2d46;background:#76f6d3}
 #spRetry{width:100%;margin-top:6px}
 @media(max-width:920px){#welcome #spOpen{display:block;margin:10px 0 0}}
 @media(max-width:520px){#welcome #spOpen,#welcome #quick{width:100%}#welcome>svg{top:6px;height:54%}#sprint .btn{font-size:14px;padding:11px}.spOption{font-size:14px}}
+#welcome #mixOpen{background:#fff;color:#15346a;margin:8px 0 0 10px}
+#welcome #mixOpen:hover{background:#dcf5ff}
+#mixDialog{width:min(560px,94vw);max-height:92dvh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:clamp(15px,4vw,26px);box-shadow:0 30px 90px #06133844}
+#mixDialog::backdrop{background:#091736a8;backdrop-filter:blur(5px)}
+#mixTitle{margin:0}#mixClose,#mixClear{cursor:pointer;border:none;background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 12px}
+#mixClose{font-size:20px;line-height:1}
+#mixList{max-height:32dvh;overflow:auto;margin-top:8px;overscroll-behavior:contain}
+#mixList label:not([hidden]){display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;border-radius:10px;padding:11px 8px;cursor:pointer;font-size:14px;overflow-wrap:anywhere}
+#mixList label:has(:checked){background:var(--acc2)}
+#mixList input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+#mixList small{color:var(--mute)}
+.mixFields{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;font-weight:600}
+.mixFields select{width:100%;margin:6px 0 14px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
+#mixStart{width:100%}
+#mixReport{margin:18px auto;max-width:520px;text-align:left}
+#mixReport>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:14px 0;font-size:14px}
+#mixReport progress{grid-column:1/-1;width:100%;accent-color:var(--acc);height:10px}
+@media(max-width:1020px){#welcome #mixOpen{display:block;margin:10px 0 0}}
+@media(max-width:520px){#welcome #mixOpen{width:100%}#welcome>svg{height:44%}.mixFields{gap:6px}.mixFields label{min-width:0;display:flex;flex-direction:column;justify-content:space-between}}

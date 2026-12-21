@@ -77,7 +77,7 @@ function showFeedback(){
 $('leavePractice').onclick=()=>{checkpoint();go('home')};
 function resultText(){
  const {ok,total,done,secs,early,wrongIdx}=Q.summary;
- drawErrors(wrongIdx);
+ drawErrors(wrongIdx);mixReport();
  $('rsDetail').textContent=t('rs_detail',ok,total,Math.floor(secs/60),secs%60)+(Q.mode==='exam'&&!early?' · '+t('rs_scale',Math.round(ok/total*50),Math.round(ok/total*50)>=17?t('rs_pass'):t('rs_fail')):'');
  $('breakdown').innerHTML=[ok,done-ok,total-done].map((n,i)=>'<span>'+label(6+i)+' <b>'+n+'</b></span>').join('');
  $('rsScore').style.setProperty('--pct',Math.round(ok/total*100)+'%');
@@ -127,7 +127,7 @@ function runKey(){return 'sp_runs_'+(FB.user?.uid||'local')}
 function saveRun(){
  const {ok,total,secs,done}=Q.summary;
  if(!done)return;
- const run={ok,total,secs,at:Date.now(),mode:Q.mode,name:curBank.name||'',kind:curBank.warm?9:curBank.review?10:curBank.daily?11:0};
+ const run={ok,total,secs,at:Date.now(),mode:Q.mode,name:curBank.name||'',kind:curBank.mix?0:curBank.warm?9:curBank.review?10:curBank.daily?11:0};
  store.set(runKey(),[run,...store.get(runKey(),[])].slice(0,5))
 }
 function renderRuns(){
@@ -143,18 +143,18 @@ function renderRuns(){
 // A self-contained round keeps practice checkpoints and exam scores intact.
 const sprint=(()=>{
  const words={
- ru:['Спринт · 60 секунд','Один','Вдвоём','Предмет','Старт','За минуту набери как можно больше верных ответов.','У каждого по минуте на одни и те же вопросы. Передайте устройство после первого раунда.','Игрок','Передай устройство второму игроку','Готов','Рекорд','Верно','Лучшая серия','Итоги','Ничья','Победитель','Повторить','Сменить предмет','Разбор ошибок','Твой ответ','Правильный ответ','Закрыть','Новый рекорд!','Нет ошибок','Пропустить','Без ответа','Попробовать ещё','Сначала выбери предмет','Завершить раунд','Скопировать результат','Скопировано','Результат для отправки','Пройти ошибки','Все ошибки исправлены!','Дальше'],
- az:['Sprint · 60 saniyə','Tək','İki nəfər','Fənn','Başla','Bir dəqiqəyə mümkün qədər çox suala düzgün cavab ver.','Eyni suallar üçün hər oyunçuya bir dəqiqə verilir. İlk raunddan sonra cihazı ötürün.','Oyunçu','Cihazı ikinci oyunçuya ver','Hazıram','Rekord','Düzgün','Ən uzun seriya','Nəticələr','Heç-heçə','Qalib','Yenidən oyna','Fənni dəyiş','Səhvlərin təhlili','Cavabın','Düzgün cavab','Bağla','Yeni rekord!','Səhv yoxdur','Keç','Cavabsız','Yenidən cəhd et','Əvvəlcə fənn seç','Raundu bitir','Nəticəni kopyala','Kopyalandı','Paylaşmaq üçün nəticə','Səhvləri təkrarla','Bütün səhvlər düzəldildi!','Növbəti'],
- en:['Sprint · 60 seconds','Solo','Two players','Subject','Start','Get as many answers right as you can in one minute.','Each player gets one minute with the same questions. Pass the device after round one.','Player','Pass the device to player two','Ready','Personal best','Correct','Best streak','Results','Draw','Winner','Play again','Change subject','Review mistakes','Your answer','Correct answer','Close','New record!','No mistakes','Skip','Unanswered','Try again','Choose a subject first','End round','Copy score','Copied','Score to share','Retry mistakes','All mistakes corrected!','Next']
+ ru:["Спринт · 60 секунд", "Предмет", "Старт", "За минуту набери как можно больше верных ответов.", "Рекорд", "Верно", "Лучшая серия", "Итоги", "Повторить", "Сменить предмет", "Разбор ошибок", "Твой ответ", "Правильный ответ", "Закрыть", "Новый рекорд!", "Пропустить", "Без ответа", "Завершить раунд", "Скопировать результат", "Скопировано", "Результат для отправки", "Пройти ошибки", "Все ошибки исправлены!", "Дальше"],
+ az:["Sprint · 60 saniyə", "Fənn", "Başla", "Bir dəqiqəyə mümkün qədər çox suala düzgün cavab ver.", "Rekord", "Düzgün", "Ən uzun seriya", "Nəticələr", "Yenidən oyna", "Fənni dəyiş", "Səhvlərin təhlili", "Cavabın", "Düzgün cavab", "Bağla", "Yeni rekord!", "Keç", "Cavabsız", "Raundu bitir", "Nəticəni kopyala", "Kopyalandı", "Paylaşmaq üçün nəticə", "Səhvləri təkrarla", "Bütün səhvlər düzəldildi!", "Növbəti"],
+ en:["Sprint · 60 seconds", "Subject", "Start", "Get as many answers right as you can in one minute.", "Personal best", "Correct", "Best streak", "Results", "Play again", "Change subject", "Review mistakes", "Your answer", "Correct answer", "Close", "New record!", "Skip", "Unanswered", "End round", "Copy score", "Copied", "Score to share", "Retry mistakes", "All mistakes corrected!", "Next"]
  };
  const panel=document.createElement('dialog');
  panel.id='sprint';panel.setAttribute('aria-labelledby','spTitle');
  document.body.append(panel);
- let w,topic,duo=false,deck,players,round,deadline,clock,delay,phase,epoch=0,record,recordKey;
+ let w,topic,deck,round,deadline,clock,delay,phase,epoch=0,record,recordKey;
  const button=(id,text,secondary=false)=>`<button type="button" id="${id}" class="btn ${secondary?'sec':''}">${text}</button>`;
  function clear(){clearInterval(clock);clearTimeout(delay);epoch++}
  function paint(title,body){
-  panel.innerHTML=`<div class="spTop"><h2 id="spTitle" tabindex="-1">${esc(title)}</h2><button id="spClose" aria-label="${w[21]}">×</button></div>${body}`;
+  panel.innerHTML=`<div class="spTop"><h2 id="spTitle" tabindex="-1">${esc(title)}</h2><button id="spClose" aria-label="${w[13]}">×</button></div>${body}`;
   $('spClose').onclick=()=>panel.close();
   panel.scrollTop=0;
   if(panel.open)$('spTitle').focus({preventScroll:true})
@@ -164,9 +164,8 @@ const sprint=(()=>{
  function setup(){
   clear();phase='setup';w=words[LANG]||words.az;
   const banks=Cat.staticMetas.filter(b=>b.type==='mc'&&b.count).sort((a,b)=>Number(b.lang===LANG)-Number(a.lang===LANG));
-  paint(w[0],`<div class="spModes">${[1,2].map(i=>`<button aria-pressed="${duo===(i===2)}">${w[i]}</button>`).join('')}</div>
-   <p id="spHint"></p><label for="spTopic">${w[3]}</label><select id="spTopic"></select>
-   <div class="spLine"><span id="spBest"></span>${button('spStart',w[4])}</div><div role="status" id="spError"></div>`);
+  paint(w[0],`<p id="spHint"></p><label for="spTopic">${w[1]}</label><select id="spTopic"></select>
+   <div class="spLine"><span id="spBest"></span>${button('spStart',w[2])}</div><div role="status" id="spError"></div>`);
   const select=$('spTopic');
   banks.forEach(b=>select.add(new Option(b.name+' · '+b.lang.toUpperCase(),b.id)));
   const topicKey='sp_topic_'+(FB.user?.uid||'local')+'_'+LANG;
@@ -176,11 +175,8 @@ const sprint=(()=>{
    topic=banks.find(b=>b.id===select.value);
    recordKey='sp_sprint_'+(FB.user?.uid||'local')+'_'+topic?.id;
    record=store.get(recordKey,0);
-   $('spBest').textContent=duo?'':w[10]+' · '+record;
-   $('spHint').textContent=w[duo?6:5];
-   panel.querySelectorAll('.spModes button').forEach((b,i)=>{
-    b.setAttribute('aria-pressed',String(duo===!!i));b.onclick=()=>{duo=!!i;update()}
-   })
+   $('spBest').textContent=w[4]+' · '+record;
+   $('spHint').textContent=w[3];
   }
   select.onchange=()=>{store.set(topicKey,select.value);update()};update();
   if(!banks.length){
@@ -203,10 +199,10 @@ const sprint=(()=>{
   }
  }
  function start(){
-  clear();deck=shuffle(deck);players=[];begin()
+  clear();deck=shuffle(deck);begin()
  }
  function begin(){
-  round={right:0,streak:0,best:0,answers:[]};players.push(round);
+  round={right:0,streak:0,best:0,answers:[]};
   deadline=Date.now()+60000;ask();clock=setInterval(tick,120)
  }
  function tick(){
@@ -217,14 +213,13 @@ const sprint=(()=>{
   $('spFill').style.width=left/600+'%';
   $('spFill').style.background=left<10000?'#ff9865':'#68f6d5'
  }
- const player=i=>w[7]+' '+(i+1);
  function ask(){
   const i=round.answers.length;
   if(i>=deck.length||Date.now()>=deadline)return end();
   phase='playing';
-  paint(duo?player(players.length-1):w[0],`<div class="spMeter"><div><span>${esc(topic.name)}</span><b id="spTime"></b></div><div class="spTrack"><i id="spFill"></i></div></div>
-   <p class="note">${label(11)} ${i+1} / ${deck.length} ${duo?'':' · '+w[11]+' '+round.right+' · ⚡ '+round.streak}</p>
-   <div id="spTask"></div><div class="spLine">${button('spStop',w[28],true)}${button('spSkip',w[24],true)}</div>`);
+  paint(w[0],`<div class="spMeter"><div><span>${esc(topic.name)}</span><b id="spTime"></b></div><div class="spTrack"><i id="spFill"></i></div></div>
+   <p class="note">${label(11)} ${i+1} / ${deck.length} ${' · '+w[5]+' '+round.right+' · ⚡ '+round.streak}</p>
+   <div id="spTask"></div><div class="spLine">${button('spStop',w[17],true)}${button('spSkip',w[15],true)}</div>`);
   $('spStop').onclick=end;$('spSkip').onclick=()=>answer(null);
   options(deck[i],answer);tick()
  }
@@ -245,7 +240,7 @@ const sprint=(()=>{
   phase='feedback';
   const q=deck[round.answers.length];round.answers.push({q,j});
   if(j===q.a){round.right++;round.best=Math.max(round.best,++round.streak)}else round.streak=0;
-  if(duo)return ask();
+
   mark(q,j);$('spSkip').disabled=true;delay=setTimeout(ask,480)
  }
  panel.addEventListener('keydown',e=>{
@@ -254,45 +249,141 @@ const sprint=(()=>{
  });
  function end(){
   clear();phase='end';
-  if(duo&&players.length===1){
-   paint(w[8],`<p>${esc(topic.name)}</p>${button('spGo',w[9])}`);
-   $('spGo').onclick=begin;return
-  }
-  const fresh=!duo&&round.right>record;
+  const fresh=round.right>record;
   if(fresh){record=round.right;store.set(recordKey,record)}
-  const diff=duo?players[0].right-players[1].right:0;
-  const title=duo?(diff?w[15]+' · '+player(diff>0?0:1):w[14]):fresh?w[22]:w[13];
-  const scores=players.map((p,i)=>`${duo?player(i):w[11]} · ${p.right}/${p.answers.length} · ${w[12]} ${p.best}`);
+  const title=fresh?w[14]:w[7];
+  const scores=[w[5]+' · '+round.right+'/'+round.answers.length+' · '+w[6]+' '+round.best];
   const share='Sessiya+ ⚡ '+w[0]+' · '+topic.name+'\n'+scores.join('\n')+'\nhttps://elmin-eyvazov.github.io/sessiya/#b-'+topic.id;
-  const wrong=p=>p.answers.filter(({q,j})=>j!==q.a);
-  const queue=[...new Set(players.flatMap(p=>wrong(p).map(a=>a.q)))];
-  paint(title,`<div class="spMeter">${esc(topic.name)}${scores.map(s=>'<p>'+esc(s)+'</p>').join('')}${duo?'':w[10]+' · '+record}</div>
-   <div class="spActions">${button('spAgain',w[16])}${button('spSetup',w[17],true)}${button('spCopy',w[29],true)}</div>
-   <div id="spShare"></div>${queue.length?button('spRetry',w[32]+' · '+queue.length):''}
-   ${players.map((p,i)=>`<details><summary>${duo?player(i)+' · ':''}${w[18]} (${wrong(p).length})</summary>${wrong(p).map(({q,j})=>`<p><strong>${esc(q.q)}</strong><br>${w[19]} · ${esc(q.o[j]??w[25])}<br><b>${w[20]} · ${esc(q.o[q.a])}</b></p>`).join('')}</details>`).join('')}`);
+  const wrong=round.answers.filter(({q,j})=>j!==q.a);
+  const queue=wrong.map(a=>a.q);
+  paint(title,`<div class="spMeter">${esc(topic.name)}${scores.map(s=>'<p>'+esc(s)+'</p>').join('')}${w[4]+' · '+record}</div>
+   <div class="spActions">${button('spAgain',w[8])}${button('spSetup',w[9],true)}${button('spCopy',w[18],true)}</div>
+   <div id="spShare"></div>${queue.length?button('spRetry',w[21]+' · '+queue.length):''}
+   <details><summary>${w[10]} (${wrong.length})</summary>${wrong.map(({q,j})=>`<p><strong>${esc(q.q)}</strong><br>${w[11]} · ${esc(q.o[j]??w[16])}<br><b>${w[12]} · ${esc(q.o[q.a])}</b></p>`).join('')}</details>`);
   $('spAgain').onclick=start;$('spSetup').onclick=setup;
   $('spCopy').onclick=async e=>{
    const dest=$('spShare');
-   try{await navigator.clipboard.writeText(share);e.target.textContent=w[30]}
-   catch{dest.innerHTML='<textarea readonly aria-label="'+w[31]+'"></textarea>';dest.firstChild.value=share;dest.firstChild.select()}
+   try{await navigator.clipboard.writeText(share);e.target.textContent=w[19]}
+   catch{dest.innerHTML='<textarea readonly aria-label="'+w[20]+'"></textarea>';dest.firstChild.value=share;dest.firstChild.select()}
   };
   if(queue.length)$('spRetry').onclick=()=>retry(queue)
  }
  function retry(queue){
   phase='retry';
   if(!queue.length){
-   phase='done';paint(w[33],button('spSetup',w[17]));$('spSetup').onclick=setup;return
+   phase='done';paint(w[22],button('spSetup',w[9]));$('spSetup').onclick=setup;return
   }
   const q=queue[0];
-  paint(w[32]+' · '+queue.length,'<div id="spTask"></div><div id="spAfter"></div>');
+  paint(w[21]+' · '+queue.length,'<div id="spTask"></div><div id="spAfter"></div>');
   options(q,j=>{
    phase='marked';mark(q,j);queue.shift();if(j!==q.a)queue.push(q);
-   $('spAfter').innerHTML=button('spContinue',w[34]);$('spContinue').onclick=()=>retry(queue)
+   $('spAfter').innerHTML=button('spContinue',w[23]);$('spContinue').onclick=()=>retry(queue)
   })
  }
  return function(){
   const b=document.createElement('button');b.id='spOpen';b.className='btn';
   b.textContent='⚡ '+words[LANG][0];b.onclick=()=>{setup();panel.showModal()};
-  $('welcome').append(b)
+  $('welcome').append(b);mountMix()
  }
 })();
+
+const mixLabels={
+ ru:['Мой тест','Выбери один или несколько предметов','Количество вопросов','Проверка','Сразу','В конце','Начать тест','По предметам','Закрыть','Найти предмет','Сбросить','Выбрано','Доступно вопросов','Нет совпадений'],
+ az:['Mənim testim','Bir və ya bir neçə fənn seç','Sual sayı','Yoxlama','Dərhal','Sonda','Testə başla','Fənlər üzrə','Bağla','Fənn axtar','Sıfırla','Seçilib','Mövcud suallar','Nəticə yoxdur'],
+ en:['My test','Choose one or more subjects','Questions','Check answers','Immediately','At the end','Start test','By subject','Close','Find a subject','Reset','Selected','Available questions','No matches']
+};
+function mountMix(){
+ const b=document.createElement('button');b.className='btn';b.id='mixOpen';
+ b.textContent='＋ '+mixLabels[LANG][0];b.onclick=openMix;
+ $('welcome').append(b)
+}
+function openMix(){
+ const l=mixLabels[LANG],box=document.createElement('dialog');
+ box.id='mixDialog';box.setAttribute('aria-labelledby','mixTitle');
+ box.innerHTML=`<div class="spTop"><h2 id="mixTitle">${l[0]}</h2><button id="mixClose" aria-label="${l[8]}">×</button></div>
+ <div class="spLine"><b>${l[1]}</b><button id="mixClear">${l[10]}</button></div>
+ <input type="search" id="mixSearch" class="search" aria-label="${l[9]}" placeholder="${l[9]}">
+ <div id="mixList"></div><p id="mixInfo" class="note" role="status"></p>
+ <div class="mixFields"><label>${l[2]}<select id="mixSize"></select></label>
+ <label>${l[3]}<select id="mixMode"><option value="exam">${l[5]}</option><option value="practice">${l[4]}</option></select></label></div>
+ <button class="btn" id="mixStart" disabled>${l[6]}</button><div id="mixError" role="alert"></div>`;
+ document.body.append(box);box.onclose=()=>box.remove();
+ $('mixClose').onclick=()=>box.close();
+ const key='sp_mix_'+(FB.user?.uid||'local'),saved=store.get(key,{});
+ const list=$('mixList'),size=$('mixSize'),mode=$('mixMode'),start=$('mixStart'),info=$('mixInfo'),search=$('mixSearch');
+ if(saved.mode==='practice')mode.value='practice';
+ let banks=[],desired=saved.size||10;
+ const chosen=()=>Array.from(list.querySelectorAll('input:checked'),el=>banks[Number(el.value)]);
+ function update(){
+  const selected=chosen(),total=selected.reduce((n,m)=>n+m.count,0);
+  info.textContent=l[11]+' · '+selected.length+'   /   '+l[12]+' · '+total;
+  const lengths=[...new Set([5,10,20,30,50,total].filter(n=>n>=selected.length&&n<=total&&n>0))];
+  size.replaceChildren(...lengths.map(n=>new Option(n,n)));
+  if(total)size.value=lengths.find(n=>n>=desired)??total;
+  start.disabled=!total;size.disabled=!total
+ }
+ function filter(){
+  let found=0;
+  for(const row of list.querySelectorAll('label')){
+   row.hidden=!nrm(row.textContent).includes(nrm(search.value));if(!row.hidden)found++
+  }
+  $('mixEmpty').hidden=!!found
+ }
+ function populate(){
+  if(!box.open)return;
+  banks=Cat.staticMetas.filter(m=>m.type==='mc'&&m.count).sort((a,b)=>Number(b.lang===LANG)-Number(a.lang===LANG));
+  list.innerHTML=banks.map((m,i)=>`<label><input type="checkbox" value="${i}" ${saved.ids?.includes(m.id)?'checked':''}><span>${esc(m.name)}</span><small>${esc(m.lang.toUpperCase())} · ${m.count}</small></label>`).join('')+'<p class="note" id="mixEmpty">'+(banks.length?l[13]:t('load_fail'))+'</p>';
+  filter();update()
+ }
+ size.onchange=()=>desired=+size.value;
+ list.onchange=update;search.oninput=filter;
+ $('mixClear').onclick=()=>{list.querySelectorAll('input').forEach(b=>b.checked=false);search.value='';filter();update()};
+ start.onclick=async()=>{
+  const selected=shuffle(chosen()),count=+size.value,choice=mode.value;
+  if(!count||!selected.length)return;
+  const controls=box.querySelectorAll('input,select,button:not(#mixClose)');
+  controls.forEach(el=>el.disabled=true);start.textContent=t('loading');
+  try{
+   const groups=await Promise.all(selected.map(async m=>{
+    const qs=await Cat.loadQs(m);
+    if(qs.length!==m.count)throw Error();
+    return shuffle(qs.map((q,i)=>({q,bank:m,ref:m.id+'|'+i})))
+   }));
+   if(!box.open)return;
+   // Draw in rounds so small subjects are represented even in short tests.
+   const items=[];
+   while(items.length<count){
+    for(const group of groups)if(group.length&&items.length<count)items.push(group.pop())
+   }
+   const mix=shuffle(items);
+   store.set(key,{ids:selected.map(m=>m.id),size:count,mode:choice});
+   box.close();
+   curBank={id:'mix',review:true,mix:true,type:'mc',name:l[0]+' · '+count,qs:mix.map(a=>a.q),refs:mix.map(a=>a.ref),subjects:mix.map(a=>a.bank)};
+   startQuiz(choice,mix.map((_,i)=>i))
+  }catch{
+   if(!box.open)return;
+   controls.forEach(el=>el.disabled=false);start.textContent=l[6];$('mixError').textContent=t('load_fail')
+  }
+ };
+ box.showModal();
+ if(Cat.ready)populate();
+ else{
+  info.textContent=t('loading');
+  const ready=()=>{if(!Cat.ready)return;Cat.listeners=Cat.listeners.filter(f=>f!==ready);populate()};
+  Cat.on(ready)
+ }
+}
+function mixReport(){
+ $('mixReport')?.remove();
+ if(!curBank.mix)return;
+ const stats=new Map();
+ Q.ids.forEach((id,i)=>{
+  if(Q.summary.early&&Q.answers[i]==null)return;
+  const m=curBank.subjects[id],s=stats.get(m.id)||{name:m.name,ok:0,total:0};
+  s.total++;if(Q.answers[i]===curBank.qs[id].a)s.ok++;stats.set(m.id,s)
+ });
+ const out=document.createElement('section');out.id='mixReport';
+ out.innerHTML='<h3>'+mixLabels[LANG][7]+'</h3>'+[...stats.values()].sort((a,b)=>a.ok/a.total-b.ok/b.total).map(s=>
+ `<div><span>${esc(s.name)}</span><b>${s.ok} / ${s.total}</b><progress max="${s.total}" value="${s.ok}"></progress></div>`).join('');
+ $('breakdown').after(out)
+}
