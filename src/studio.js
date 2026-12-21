@@ -78,9 +78,12 @@ $('leavePractice').onclick=()=>{checkpoint();go('home')};
 function tutorPlan(bank,run,wrong){
  const missed=wrong.map(i=>run.ids[i]);
  const tokens=q=>new Set(q.toLowerCase().match(/[\p{L}\d]{4,}/gu)||[]);
+ const seen=new Set(run.ids);
  const weak=new Set(missed.flatMap(i=>[...tokens(bank.qs[i].q)]));
- const similar=bank.qs.map((x,i)=>({i,score:[...tokens(x.q)].filter(w=>weak.has(w)).length}))
- .filter(o=>o.score&&!run.ids.includes(o.i)&&Array.isArray(bank.qs[o.i].o))
+ const freq=new Map();
+ for(const item of bank.qs)for(const w of tokens(item.q))if(weak.has(w))freq.set(w,(freq.get(w)||0)+1);
+ const similar=bank.qs.map((x,i)=>({i,score:[...tokens(x.q)].reduce((n,w)=>n+(freq.has(w)?Math.log((bank.qs.length+1)/(freq.get(w)+1)):0),0)}))
+ .filter(o=>o.score&&!seen.has(o.i)&&Array.isArray(bank.qs[o.i].o))
  .sort((a,b)=>b.score-a.score).slice(0,5).map(o=>o.i);
  return [...new Set([...missed,...similar])];
 }
@@ -97,8 +100,13 @@ function mountTutor(wrong){
  add('p',L('Səhv','Ошибок','Incorrect')+' · '+(wrong.length-skipped)+'   /   '+L('Boş','Пропусков','Skipped')+' · '+skipped);
  const test=add('button',L('Fərdi test','Персональный тест','Personal test')+' · '+ids.length);
  test.className='btn';test.onclick=()=>{if(Q!==run||curBank!==bank)return;startQuiz('practice',shuffle(ids.slice()));Q.retryRun=true};
- let offset=0;const batch=wrong.slice(0,5);
- add('p',L('Təhlil üçün Gemini-yə göndəriləcək sual və cavab sayı','Для разбора в Gemini будут отправлены вопросы и ответы. За один раз до','Questions and answers to send to Gemini for review')+' · '+batch.length);
+ let offset=0;
+ const disclosure=add('p','');disclosure.className='note';
+ function describe(){
+ const n=Math.min(5,wrong.length-offset);
+ disclosure.textContent=L('Düyməyə basdıqda Gemini-yə göndəriləcək sual və cavabların sayı: '+n+'.','По нажатию кнопки Gemini получит вопросы и ответы для разбора ('+n+').','The button sends questions and answers to Gemini for review ('+n+').')
+ }
+ describe();
  const ask=add('button',L('Səhvləri izah et','Отправить и разобрать','Send and explain'));ask.className='btn sec';
  const status=add('p','');
  ask.onclick=async()=>{
@@ -113,8 +121,8 @@ function mountTutor(wrong){
  status.textContent=L('AI səhv edə bilər.','ИИ может ошибаться.','AI can make mistakes.');
  notes.forEach((n,i)=>{add('h3',data[i].q);add('p',n.why);add('p','→ '+n.tip)});
  offset+=data.length;
- if(offset>=wrong.length)ask.remove();
- else {ask.disabled=false;ask.textContent=L('Növbəti','Разобрать следующие','Review next')+' · '+Math.min(5,wrong.length-offset)}
+ if(offset>=wrong.length){ask.remove();disclosure.remove()}
+ else {describe();ask.disabled=false;ask.textContent=L('Növbəti','Разобрать следующие','Review next')+' · '+Math.min(5,wrong.length-offset)}
  }catch(e){status.textContent=aiErrText(e);ask.disabled=false}
  };
 }
@@ -122,7 +130,7 @@ function mountTutor(wrong){
 
 function resultText(){
  const {ok,total,done,secs,early,wrongIdx}=Q.summary;
- drawErrors(wrongIdx);mixReport();mountTutor(wrongIdx);
+ drawErrors(wrongIdx);mixReport();mountTutor(wrongIdx);studyExtras(wrongIdx);
  $('rsDetail').textContent=t('rs_detail',ok,total,Math.floor(secs/60),secs%60)+(Q.mode==='exam'&&!early?' · '+t('rs_scale',Math.round(ok/total*50),Math.round(ok/total*50)>=17?t('rs_pass'):t('rs_fail')):'');
  $('breakdown').innerHTML=[ok,done-ok,total-done].map((n,i)=>'<span>'+label(6+i)+' <b>'+n+'</b></span>').join('');
  $('rsScore').style.setProperty('--pct',Math.round(ok/total*100)+'%');
@@ -432,3 +440,106 @@ function mixReport(){
  `<div><span>${esc(s.name)}</span><b>${s.ok} / ${s.total}</b><progress max="${s.total}" value="${s.ok}"></progress></div>`).join('');
  $('breakdown').after(out)
 }
+
+
+// Support and revision tools. No messages are submitted by the app.
+function helpText(az,ru,en){return LANG==='ru'?ru:LANG==='en'?en:az}
+function supportLabels(){
+ const l=helpText;
+ document.querySelectorAll('[data-help]').forEach(b=>{
+ const label=l('Texniki dəstək','Техподдержка','Support');
+ b.title=label;b.setAttribute('aria-label',label);
+ if(b.id!=='helpTop')b.textContent=label;
+ });
+ document.querySelectorAll('[data-creator]').forEach(e=>e.textContent=l('Layihənin müəllifi','Автор проекта','Created by'));
+}
+function showSupport(ref){
+ const l=helpText, d=$('spHelp');
+ const faq=[
+ [l('Hesaba necə daxil olum?','Как войти в аккаунт?','How do I sign in?'),l('Google və ya e-poçtu seç. İrəliləyişini görmək üçün əvvəlki hesabdan istifadə et.','Выбери Google или вход по почте. Чтобы увидеть прежний прогресс, используй тот же аккаунт.','Choose Google or email. Use your original account to access your progress.')],
+ [l('Testi necə yükləyim?','Как загрузить свой тест?','How do I import a test?'),l('Ana səhifədə test yükləmə bölməsini aç. Faylı seç və yadda saxlamazdan əvvəl sualları və cavabları yoxla.','На главной выбери «Загрузить тест». Добавь файл и проверь вопросы и правильные ответы перед сохранением.','Choose the upload option on the home page. Select a file and check questions and answers before saving.')],
+ [l('Səhvləri necə təkrar edim?','Как повторить ошибки?','How do I review mistakes?'),l('Nəticələrdə kartları aç. Cavabı xatırla, sonra yoxla. Çətin suallar yenidən göstəriləcək.','Открой карточки в результатах. Вспомни ответ и проверь себя. Сложные вопросы появятся снова.','Open the review cards in your results. Recall each answer and check it. Difficult cards will come back.')],
+ [l('AI cavab vermir','ИИ не отвечает','AI is unavailable'),l('İnterneti və gündəlik limiti yoxla. Kartlarla təkrar AI olmadan da işləyir.','Проверь интернет и дневной лимит. Пока ИИ недоступен, повторяй материал по карточкам.','Check your connection and daily limit. Review cards also work without AI.')],
+ [l('Sualda səhv var','В вопросе ошибка','A question is wrong'),l('Nəticələrdə sualın yanındakı düymə ilə səhvi bildir. Düzəlişi və mənbəni yaz.','Под нужным вопросом в результатах выбери «Сообщить об ошибке». Укажи исправление и источник.','Select Report an error below the question in your results. Include a correction and a source.')]
+ ];
+ const topics=[l('Sayt xətası','Ошибка сайта','Site issue'),l('Sual və cavab','Вопрос или ответ','Question or answer'),l('Hesaba giriş','Вход в аккаунт','Sign-in'),l('Təklif','Предложение','Suggestion')];
+ const contact=l('Texniki dəstək','Техподдержка','Support');
+ const report=l('Müraciət hazırla','Подготовить обращение','Prepare a report');
+ d.innerHTML='<div class="spBar"><h2 id="helpTitle">'+contact+'</h2><button type="button" class="spClose" autofocus aria-label="'+l('Bağla','Закрыть','Close')+'">×</button></div>'+
+ '<div class="spContent"><div class="spPerson"><span aria-hidden="true">EE</span><div><small data-creator></small><strong>Elmin Eyvazov</strong><a href="https://github.com/elmin-eyvazov" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a href="https://t.me/sessiya_plus" target="_blank" rel="noopener noreferrer">@sessiya_plus ↗</a></div></div>'+
+ '<h3>'+l('Tez-tez verilən suallar','Частые вопросы','Common questions')+'</h3>'+
+ faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+
+ '<form id="spForm"><h3>'+report+'</h3><label>'+l('Mövzu','Тема','Topic')+'<select id="spTopic">'+topics.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select></label>'+
+ '<label>'+l('Təsvir','Что произошло?','What happened?')+'<textarea rows="4" required maxlength="650" id="spBody" placeholder="'+l('Addımları və gözlədiyin nəticəni yaz','Опиши шаги и ожидаемый результат','Describe the steps and expected result')+'"></textarea></label>'+
+ '<p class="note">'+l('GitHub müraciətləri açıqdır. Şəxsi məlumat və parol yazma. Göndərməzdən əvvəl GitHub-da mətni yoxla.','Обращения на GitHub публичны. Не указывай личные данные и пароли. Перед отправкой проверь текст на GitHub.','GitHub issues are public. Omit personal data and passwords. Review your draft on GitHub before submitting.')+'</p>'+
+ '<div class="row"><button type="submit" class="btn">'+l('GitHub-da aç','Открыть в GitHub','Open in GitHub')+' ↗</button><button type="button" class="btn sec" id="spCopy">'+l('Kopyala','Скопировать','Copy')+'</button></div><div id="spNotice" role="status"></div></form></div>';
+ supportLabels();
+ d.querySelector('.spClose').onclick=()=>d.close();
+ const body=$('spBody'),topic=$('spTopic'),notice=$('spNotice');
+ if(ref){topic.value='1';body.value=ref+'\n'}
+ body.oninput=()=>{body.setCustomValidity('');notice.textContent=''};
+ const valid=()=>{body.setCustomValidity(body.value.trim()&&body.value.trim()!==ref?'':l('Təsviri əlavə et','Добавь описание','Add a description'));return body.reportValidity()};
+ $('spCopy').onclick=async()=>{
+ if(!valid())return;
+ try{await navigator.clipboard.writeText(topics[topic.value]+'\n'+body.value.trim());notice.textContent=l('Kopyalandı','Скопировано','Copied')}
+ catch{body.select();notice.textContent=l('Mətni əl ilə kopyala','Скопируй выделенный текст','Copy the selected text')}
+ };
+ $('spForm').onsubmit=e=>{
+ e.preventDefault();if(!valid())return;
+ const url=new URL('https://github.com/elmin-eyvazov/sessiya/issues/new');
+ url.searchParams.set('title','[Sessiya+] '+topics[topic.value]);url.searchParams.set('body',body.value.trim());
+ window.open(url.href,'_blank','noopener,noreferrer');
+ notice.textContent=l('Müraciəti GitHub-da tamamla','Заверши отправку на GitHub','Submit the report on GitHub');
+ };
+ d.showModal();d.scrollTop=0;
+ if(ref){body.focus();body.setSelectionRange(body.value.length,body.value.length)}
+}
+document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>showSupport());
+function studyExtras(wrong){
+ const l=helpText,d=$('spCards'),run=Q,bank=curBank;
+ $('studyExtras')?.remove();
+ if(!wrong.length)return;
+ const items=wrong.map(k=>{const id=run.ids[k],x=bank.qs[id];return {q:x.q,a:x.o[x.a],id,chosen:x.o[run.answers[k]]??'—'}});
+ const bar=document.createElement('div');bar.id='studyExtras';bar.className='row';
+ $('rsList').before(bar);
+ function action(where,label,cb){
+ const b=document.createElement('button');b.className='btn sec small';b.textContent=label;b.onclick=cb;where.append(b);return b
+ }
+ const cards=l('Təkrar kartları','Карточки по ошибкам','Review cards');
+ action(bar,cards,()=>{
+ let stack=items.slice(),done=0;
+ d.innerHTML='<div class="spBar"><h2 id="spCardTitle"></h2><button class="spClose" autofocus aria-label="'+l('Bağla','Закрыть','Close')+'">×</button></div><div class="spContent" aria-live="polite"><p id="spCount"></p><progress id="spProgress"></progress><h3 id="spQuestion"></h3><p id="spKey"></p><div id="spActions" class="row"></div></div>';
+ $('spCardTitle').textContent=cards;d.querySelector('.spClose').onclick=()=>d.close();
+ function draw(){
+ const controls=$('spActions'),current=stack[0];controls.replaceChildren();
+ $('spCount').textContent=l('Yadda qaldı','Запомнил','Mastered')+' · '+done+' / '+items.length;
+ $('spProgress').max=items.length;$('spProgress').value=done;
+ $('spQuestion').textContent=current?current.q:l('Bütün kartları təkrarladın!','Все карточки пройдены!','All cards reviewed!');
+ $('spKey').textContent='';
+ if(!current){action(controls,l('Bağla','Готово','Done'),()=>d.close()).focus();return}
+ const reveal=action(controls,l('Cavabı göstər','Показать ответ','Show answer'),()=>{
+ $('spKey').textContent=current.a;controls.replaceChildren();
+ action(controls,l('Təkrar et','Повторить ещё','Review again'),()=>{stack.push(stack.shift());draw()}).focus();
+ action(controls,l('Bilirəm','Знаю','Got it'),()=>{stack.shift();done++;draw()}).className='btn small'
+ });reveal.focus();d.scrollTop=0
+ }
+ d.showModal();draw()
+ });
+ action(bar,l('Konspekti endir','Скачать конспект','Download notes')+' · TXT',()=>{
+ const notes=items.map((x,i)=>[String(i+1)+'. '+x.q,t('your_ans')+' — '+x.chosen,t('correct')+' — '+x.a].join('\n')).join('\n\n');
+ const text='Sessiya+  /  '+cards+'\n\n'+notes;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}));a.download='Sessiya-review.txt';a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ if(!$('spCopyNotes'))action(bar,l('Konspekti kopyala','Скопировать конспект','Copy notes'),async()=>{
+ try{await navigator.clipboard.writeText(text);toast(l('Kopyalandı','Скопировано','Copied'))}
+ catch{const box=document.createElement('textarea');box.readOnly=true;box.rows=6;box.style.width='100%';box.value=text;bar.append(box);box.select()}
+ }).id='spCopyNotes'
+ });
+ $('rsList').querySelectorAll('.mistake').forEach((el,i)=>{
+ const b=action(el,l('Səhvi bildir','Сообщить об ошибке','Report an error'),()=>{
+ const id=bank.id;
+ const known=bank.src==='static'&&!bank.mix&&!bank.review&&!bank.daily&&Cat.staticMetas.some(m=>m.id===id);
+ showSupport(known?'Sessiya+ / '+id+' / № '+(items[i].id+1):'')
+ });b.className='spReport'
+ });
+}
+

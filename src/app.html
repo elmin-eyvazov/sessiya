@@ -7,6 +7,7 @@
 <meta name="google-site-verification" content="lP3hxovqAq7WJnPxLm0JtIpXFez7lgq6jF0V_5w3Gco" />
 <title>Sessiya+ — tələbə üçün testlər, kartlar və alətlər</title>
 <meta name="description" content="Sessiya+ — Azərbaycan tələbələri üçün sessiyaya hazırlıq: testlər, kartlar, imtahan biletləri, süni intellektlə test yaratma, dostlarla duel, bal kalkulyatoru.">
+<meta name="author" content="Elmin Eyvazov">
 <meta name="theme-color" content="#2f5bea">
 <script>try{var th=JSON.parse(localStorage.getItem('sp_theme')||'"light"');if(th==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-192.png" sizes="192x192">
@@ -175,6 +176,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
   <div class="logo" id="logo">Sessiya<b>+</b></div>
   <nav><a data-go="home" data-i="nav_home"></a><a data-go="catalog" data-i="nav_catalog"></a><a data-go="arena" data-i="arena_title"></a><a data-go="tools" data-i="nav_tools"></a><a data-go="profile" data-i="nav_profile"></a></nav>
   <div class="lang" id="lang"><button data-l="az">AZ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+<button type="button" id="helpTop" data-help>?</button>
 </header>
 
 <!-- HOME -->
@@ -483,7 +485,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
   </div>
   <div class="card"><h2 style="margin:0 0 6px">🏅 <span data-i="badges_title"></span></h2><div id="pfBadges"></div></div>
   <div class="card">
-    <h2 data-i="settings_title"></h2>
+    <h2 data-i="settings_title"></h2><div class="spCredit"><span><span data-creator></span> <strong>Elmin Eyvazov</strong></span><a href="https://github.com/elmin-eyvazov" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/sessiya_plus" target="_blank" rel="noopener noreferrer">@sessiya_plus ↗</a><button type="button" class="spLink" data-help></button></div>
     <div class="note" style="margin-bottom:6px" data-i="lang_title"></div>
     <div class="seg" id="pfLang"><button data-l="az">Azərbaycanca</button><button data-l="ru">Русский</button><button data-l="en">English</button></div>
     <div class="note" style="margin:16px 0 6px" data-i="theme_title"></div>
@@ -525,7 +527,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
 </section>
 
 <section id="v-about" class="hide">
-  <div class="card about"><h1 style="margin:0 0 10px" data-i="about_link"></h1><div id="abBody"></div></div>
+  <div class="card about"><h1 style="margin:0 0 10px" data-i="about_link"></h1><div class="spCredit"><span><span data-creator></span> <strong>Elmin Eyvazov</strong></span><a href="https://github.com/elmin-eyvazov" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/sessiya_plus" target="_blank" rel="noopener noreferrer">@sessiya_plus ↗</a><button type="button" class="spLink" data-help></button></div><div id="abBody"></div></div>
 </section>
 
 <section id="v-game" class="hide"><div class="card" id="gmBox"></div></section>
@@ -551,10 +553,12 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:30px;line-h
   </div>
   <a id="gateApk" class="btn sec hide" href="app/sessiya.apk" download="Sessiya.apk" style="display:block;text-align:center;text-decoration:none;margin-top:12px" data-i="apk_btn"></a>
   <p class="note" style="text-align:center;margin-top:14px"><a id="gateRules" style="color:var(--mute);cursor:pointer;text-decoration:underline" data-i="gate_rules"></a></p>
+  <div class="spCredit"><span><span data-creator></span> <strong>Elmin Eyvazov</strong></span><a href="https://github.com/elmin-eyvazov" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/sessiya_plus" target="_blank" rel="noopener noreferrer">@sessiya_plus ↗</a><button type="button" class="spLink" data-help></button></div>
   <div id="gateAbout" class="card about hide" style="font-size:14px"></div>
 </div></div>
 <nav class="tabbar" id="tabbar"><a data-go="home"><span class="ti">🏠</span><span data-i="nav_home"></span></a><a data-go="catalog"><span class="ti">📝</span><span data-i="nav_catalog"></span></a><a data-go="arena"><span class="ti">⚔️</span><span data-i="arena_title"></span></a><a data-go="tools"><span class="ti">🧮</span><span data-i="nav_tools"></span></a><a data-go="profile"><span class="ti">👤</span><span data-i="nav_profile"></span></a></nav>
-<footer><div data-i="footer"></div><p style="margin-top:8px"><a data-h="about" href="#about" data-i="about_link">Sayt haqqında</a> · <a href="t/" data-i="all_banks_link">📚 Bütün test bankları və suallar</a> · <a href="app/sessiya.apk" download="Sessiya.apk" data-i="apk_link">🤖 Android tətbiqi (APK)</a> · <a href="https://t.me/sessiya_plus" target="_blank" rel="noopener">📢 Telegram</a></p></footer>
+<dialog id="spHelp" class="spPanel" aria-labelledby="helpTitle"></dialog><dialog id="spCards" class="spPanel" aria-labelledby="spCardTitle"></dialog>
+<footer><div class="spCredit"><span><span data-creator></span> <strong>Elmin Eyvazov</strong></span><a href="https://github.com/elmin-eyvazov" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://t.me/sessiya_plus" target="_blank" rel="noopener noreferrer">@sessiya_plus ↗</a><button type="button" class="spLink" data-help></button></div><div data-i="footer"></div><p style="margin-top:8px"><a data-h="about" href="#about" data-i="about_link">Sayt haqqında</a> · <a href="t/" data-i="all_banks_link">📚 Bütün test bankları və suallar</a> · <a href="app/sessiya.apk" download="Sessiya.apk" data-i="apk_link">🤖 Android tətbiqi (APK)</a> · <a href="https://t.me/sessiya_plus" target="_blank" rel="noopener">📢 Telegram</a></p></footer>
 </div>
 
 <script>
@@ -588,7 +592,7 @@ function uniName(id){const u=UNIS.find(x=>x[0]===id);return u?u[1]:id}
 // ---------- i18n ----------
 let LANG=store.get('sp_lang',null)||((navigator.language||'').startsWith('ru')?'ru':'az');
 function t(k,...a){let s=(I18N[LANG]&&I18N[LANG][k])??I18N.az[k]??k; a.forEach((v,i)=>s=s.replace('{'+i+'}',v)); return s}
-function applyI18n(){document.documentElement.lang=LANG;
+function applyI18n(){document.documentElement.lang=LANG;supportLabels();
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i); if(/<[a-z]/.test(v)) el.innerHTML=v; else el.textContent=v});
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
@@ -1183,7 +1187,7 @@ $('qzStop').onclick=()=>{if(Q.mode==='exam')return checkExam();commitAnswer();fi
 $('qzTts').onclick=speakQ; try{ speechSynthesis.onvoiceschanged=()=>updTtsBtn() }catch(e){}
 $('qzFav').onclick=()=>{ if(!Q||curBank.daily) return; toggleFav(curBank.id,Q.ids[Q.i]); drawFavBtn(); syncBkFav() };
 document.addEventListener('keydown',e=>{
-  if($('v-quiz').classList.contains('hide')||$('examCheck').open)return;
+  if($('v-quiz').classList.contains('hide')||$('examCheck').open||$('spHelp').open)return;
   if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return; if(e.key==='Enter'){if(e.target.closest('button,summary')&&!e.target.disabled)return;e.preventDefault();next();return}
   const n=+e.key; if(n>=1&&n<=Q.order.length)pick(Q.order[n-1]);
 });

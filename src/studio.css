@@ -156,3 +156,43 @@ html.dark .hero .btn{color:#0a2d46;background:#76f6d3}
 #mixReport progress{grid-column:1/-1;width:100%;accent-color:var(--acc);height:10px}
 @media(max-width:1020px){#welcome #mixOpen{display:block;margin:10px 0 0}}
 @media(max-width:520px){#welcome #mixOpen{width:100%}#welcome>svg{height:44%}.mixFields{gap:6px}.mixFields label{min-width:0;display:flex;flex-direction:column;justify-content:space-between}}
+
+
+/* Contact and study tools */
+.spLink,.spReport,#helpTop,.spClose{appearance:none;cursor:pointer;font:inherit;background:none;border:0;color:var(--acc);font-weight:650}
+#helpTop{flex:none;width:34px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:50%;font-size:18px}
+#helpTop:hover,.spClose:hover{background:var(--acc2)}
+.spCredit{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;justify-content:center;margin:14px auto;font-size:13px;color:var(--mute)}
+.spCredit a,.spPerson a{color:var(--acc);text-decoration:none;font-weight:650}
+.spCredit a:hover,.spPerson a:hover,.spLink:hover,.spReport:hover{text-decoration:underline}
+.spCredit strong{color:var(--ink)}
+.spPanel{border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(540px,94vw);padding:0;max-height:90vh;max-height:90dvh;margin:auto;border-radius:22px;box-shadow:0 20px 80px #0a19384a;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
+.spPanel::backdrop{background:#071632a6}
+.spBar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px;z-index:2}
+.spBar h2{font-size:20px;margin:0}
+.spClose{font-size:25px;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--ink)}
+.spContent{padding:18px 20px 24px}
+.spPerson{border-radius:16px;background:linear-gradient(120deg,#102456,#2456bb);padding:18px;color:white;display:flex;gap:14px;align-items:center;font-size:14px}
+.spPerson a{color:#9cfce8}
+.spPerson strong{display:block;font-size:20px;margin:3px 0 7px}
+.spPerson small{color:#d6e6ff;font-size:13px}
+.spPerson>span{border:1px solid #ffffff4a;border-radius:50%;height:48px;width:48px;display:grid;place-items:center;background:#ffffff19;color:#a1ffef;font-size:19px;font-weight:800;flex:none}
+.spContent h3{font-size:17px;margin:22px 0 10px;line-height:1.4}
+.spContent details{border-bottom:1px solid var(--line);font-size:15px}
+.spContent summary{cursor:pointer;padding:13px 0;font-weight:650}
+.spContent p{margin:0 0 14px;line-height:1.55}
+.spContent label{display:block;font-weight:600;font-size:14px;margin:10px 0}
+.spContent textarea,.spContent select{display:block;margin-top:6px;border-radius:10px;padding:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:16px;font-weight:400;resize:vertical;width:100%}
+#spNotice{font-size:14px;margin-top:10px;color:var(--mute)}
+.spPanel .row,#studyExtras{flex-wrap:wrap;gap:9px}
+#spProgress{accent-color:var(--acc);width:100%;height:10px}
+#spKey:not(:empty){background:var(--okbg);padding:16px;border-radius:12px;font-weight:600}
+#studyExtras{margin:10px 0 14px}
+.spReport{padding:8px 0 0;font-size:13px}
+#personalTutor .note{line-height:1.5;margin:15px 0 8px}
+#personalTutor{overflow-wrap:anywhere}
+#personalTutor h3{font-size:16px;border-top:1px solid var(--line);padding-top:16px}
+#personalTutor p{line-height:1.55}
+#personalTutor .btn,.spPanel .btn,#studyExtras .btn{white-space:normal;max-width:100%}
+@media(max-width:540px){header{gap:6px}#helpTop{width:30px;height:30px;font-size:16px}.spPerson{padding:14px;gap:10px}.spPerson>span{display:none}.spContent{padding:14px}.spBar{padding:10px 14px}.spCredit{gap:7px}.spPanel .btn{font-size:14px;padding:11px 13px}}
+
