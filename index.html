@@ -2134,7 +2134,7 @@ function srsKey(qi){ if(!curBank||curBank.daily) return null; return curBank.rev
 function srsRecord(qi,ok){
   const k=srsKey(qi); if(!k) return; const S=store.get('sp_srs',{}); const e=S[k]||{iv:0,n:0};
   if(ok&&!(e.n>0)) planBump(k.slice(0,k.lastIndexOf('|')));
-  if(ok){ e.iv=e.iv?Math.min(120,Math.round(e.iv*2.5)):3; e.n=(e.n||0)+1 } else { e.iv=1; e.n=0 }
+  if(ok){ e.iv=e.iv?Math.min(120,Math.round(e.iv*2.5)):3; e.n=(e.n||0)+1 } else { e.iv=1; e.n=0; e.misses=(e.misses||0)+1 }
   e.due=dayNum()+e.iv; S[k]=e; store.set('sp_srs',S);
 }
 function srsDue(){ const S=store.get('sp_srs',{}), d=dayNum(); return Object.keys(S).filter(k=>S[k].due<=d&&S[k].iv<=60) }
@@ -2884,6 +2884,32 @@ function mountTutor(wrong){
  add('p',L('Səhv','Ошибок','Incorrect')+' · '+(wrong.length-skipped)+'   /   '+L('Boş','Пропусков','Skipped')+' · '+skipped);
  const test=add('button',L('Fərdi test','Персональный тест','Personal test')+' · '+ids.length);
  test.className='btn';test.onclick=()=>{if(Q!==run||curBank!==bank)return;startQuiz('practice',shuffle(ids.slice()));Q.retryRun=true};
+
+ const history=store.get('sp_srs',{});
+ const misses=id=>history[srsKey(id)]?.misses||0;
+ const ranked=wrong.filter(k=>run.answers[k]!=null).map(k=>run.ids[k]).sort((a,b)=>misses(b)-misses(a));
+ const repeat=ranked.filter(id=>misses(id)>1);
+ const focus=[...new Set([...ranked,...missedSkips(),...ids])].slice(0,5);
+ function missedSkips(){return wrong.filter(k=>run.answers[k]==null).map(k=>run.ids[k])}
+ if(focus.length){
+ const box=document.createElement('div');
+ box.style.cssText='margin:14px 0;padding:14px;border:1px solid #8597bb66;border-radius:16px;text-align:left;overflow-wrap:anywhere';
+ card.append(box);
+ const title=document.createElement('strong');
+ title.textContent=L('Qısa məşq','Короткая тренировка','Quick practice')+' · '+focus.length;
+ box.append(title);
+ const note=document.createElement('p');
+ note.textContent=repeat.length?L('Təkrar səhvlər öncə','Сначала повторные ошибки','Repeated mistakes first')+' · '+repeat.length:L('Əvvəl səhvlər, sonra buraxılmış və oxşar suallar.','Сначала ошибки, затем пропуски и похожие вопросы.','Mistakes first, then skipped and related questions.');
+ box.append(note);
+ for(const id of repeat.slice(0,3)){
+ const line=document.createElement('p');line.className='note';
+ line.textContent=misses(id)+' × '+bank.qs[id].q.slice(0,105);box.append(line)
+ }
+ const go=document.createElement('button');go.id='focusFive';go.className='btn';go.style.width='100%';
+ go.textContent=L('Məşqə başla','Начать тренировку','Start practice');
+ go.onclick=()=>{if(Q!==run||bank!==curBank)return;startQuiz('practice',focus.slice());Q.retryRun=true};
+ box.append(go)
+ }
  let offset=0;
  const disclosure=add('p','');disclosure.className='note';
  function describe(){
